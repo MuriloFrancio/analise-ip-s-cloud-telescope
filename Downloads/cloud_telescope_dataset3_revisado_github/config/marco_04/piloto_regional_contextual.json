@@ -1,0 +1,8 @@
+{
+  "versao": "marco04.piloto_regional_contextual.planejamento.v1",
+  "semente_sorteio": 20261126,
+  "origem_semente": "Data do pedido em America/Sao_Paulo no formato AAAAMMDD, fixada antes da pesquisa.",
+  "universo": "config/marco_04/piloto_independente_01_selecao.json",
+  "periodo_eventos_utc": ["2023-10-01", "2024-02-29"],
+  "maximo_eventos": 3
+}

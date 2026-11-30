@@ -1,0 +1,91 @@
+{
+  "versao": "infraestrutura-japao.v1",
+  "pesquisa": {
+    "territorio": "JP",
+    "periodo_utc": ["2023-10-01", "2024-02-29"],
+    "consultas": [
+      "JMA Noto 2024-01-01 16:10; NTT Communications e NTT West falhas de acesso; relatório governamental de telecomunicações",
+      "KDDI/UQ WiMAX 2023-12-11 西日本 通信障害; avisos históricos do operador"
+    ]
+  },
+  "eventos": [
+    {
+      "id": "JP-NOTO-2024-01-01",
+      "titulo": "Terremoto de Noto e interrupções de acesso à Internet",
+      "categoria": "interrupcao_infraestrutura",
+      "descricao": "O sismo principal atingiu Noto, Ishikawa, em 1º de janeiro. Operadoras documentaram danos a linhas de acesso e indisponibilidade ou degradação de serviços fixos e móveis em partes de Hokuriku.",
+      "evento_utc": "2024-01-01",
+      "precisao_ocorrencia": "Dia confirmado. Sismo principal às 07:10 UTC segundo a JMA. O boletim da NTT Communications usa aproximadamente 07:06 UTC para a referência de início; danos de rede e sismo são fatos distintos.",
+      "precisao_ancora": "dia_documentado",
+      "duracao_documentada": "dias",
+      "publicacao_utc": "2024-01-01",
+      "ancora_utc": "2024-01-01",
+      "natureza_ancora": "dia_da_ocorrencia_e_inicio_documentado_das_interrupcoes",
+      "outras_ancoras_proprias": [],
+      "pais_evento": "JP",
+      "pais_vitima": "JP",
+      "pais_ator": null,
+      "organizacoes": ["NTT Communications", "NTT West", "NTT DOCOMO", "Japan Meteorological Agency"],
+      "vinculo_japao": "Interrupções documentadas em infraestrutura de acesso no Japão, especialmente Ishikawa e Niigata. Osaka é o destino AWS investigado. A documentação não identifica uma interrupção dos sensores.",
+      "indicadores": [
+        {"tipo": "infraestrutura_afetada", "valor": "linhas fixas de Internet e estações móveis em áreas afetadas", "fonte_id": "JP-BOUSAI-NOTO", "papel": "mecanismo_documental"},
+        {"tipo": "marca_temporal", "valor": "2024-01-01T07:10:00Z, resolução do minuto", "fonte_id": "JP-JMA-NOTO", "papel": "ocorrencia"}
+      ],
+      "escopo": "TOTAL",
+      "variavel": "pacotes por sensor identificado por dia UTC no escopo TOTAL",
+      "mecanismo": "Perda de conectividade e recuperação alteram o conjunto de fontes conectadas. Se parte delas contribuir ao tráfego de fundo recebido em Osaka, mudanças de volume ou de composição são plausíveis. A participação e o sinal líquido no agregado de destino são desconhecidos.",
+      "direcao": "bilateral",
+      "observabilidade": "contextual",
+      "justificativa_observabilidade": "O marco e a interrupção de Internet são documentados em fontes primárias. O agregado regional separa a recepção por dia, sem revelar quais redes sofreram a interrupção.",
+      "alternativas": [
+        "Ano-Novo e programação semanal podem produzir mudanças de uso coincidentes com o dia de referência.",
+        "Variação de sensores, energia e rotas; alterações de fundo sem relação com Noto.",
+        "Fontes de outras áreas podem dominar ou compensar a contribuição de Hokuriku."
+      ],
+      "limitacoes": [
+        "Sem indicadores públicos suficientes para ligar origens afetadas ao destino ou a um serviço específico.",
+        "Sem identificação histórica validada de país, operadora ou ASN das origens na análise principal.",
+        "Sem outro Ano-Novo na coleta para comparar o mesmo feriado."
+      ],
+      "fontes": [
+        {"id": "JP-JMA-NOTO", "url": "https://www.jma.go.jp/jma/menu/20240101_noto_jishin.html", "publicador": "Japan Meteorological Agency", "data_publicacao": null, "descricao": "Cronologia oficial; distingue os sismos das 16:06 e 16:10 JST."},
+        {"id": "JP-JMA-NOTO-COMUNICADO", "url": "https://www.data.jma.go.jp/hakodate-c/gyoumu/press/2024/EQ_202401011910hakodate.pdf", "publicador": "Japan Meteorological Agency, Hakodate", "data_publicacao": "2024-01-01", "descricao": "Comunicado de 1º de janeiro sobre o terremoto. A data pública do sismo não é a data de publicação do relatório de telecomunicações."},
+        {"id": "JP-NTT-NOTO", "url": "https://www.ntt.com/about-us/information/emginfo_20240116_001.html", "publicador": "NTT Communications", "data_publicacao": "2024-01-16", "descricao": "16º boletim de impacto; associa falhas de linhas de acesso a possíveis interrupções de Internet e serviços empresariais em Hokuriku."},
+        {"id": "JP-BOUSAI-NOTO", "url": "https://www.bousai.go.jp/en/documentation/white_paper/pdf/2025/01_chap_01.pdf", "publicador": "Cabinet Office do Japão, White Paper on Disaster Management 2025", "data_publicacao": null, "descricao": "Registro oficial retrospectivo sobre estações móveis fora de serviço, falhas elétricas e de fibra e recuperação."}
+      ]
+    },
+    {
+      "id": "JP-KDDI-UQ-2023-12-10",
+      "titulo": "Interrupção do UQ WiMAX no oeste do Japão, incluindo Osaka",
+      "categoria": "interrupcao_infraestrutura",
+      "descricao": "O boletim do operador documenta dificuldade temporária de comunicação de dados em UQ WiMAX e provedores que usavam a sua rede. Osaka consta expressamente da lista de áreas afetadas.",
+      "evento_utc": "2023-12-10",
+      "precisao_ocorrencia": "2023-12-11 07:18–07:29 JST, equivalentes a 2023-12-10 22:18–22:29 UTC.",
+      "precisao_ancora": "instante_documentado",
+      "duracao_documentada": "subdiaria_sem_persistencia",
+      "publicacao_utc": "2023-12-11",
+      "ancora_utc": "2023-12-10",
+      "natureza_ancora": "inicio_da_interrupcao_em_utc",
+      "outras_ancoras_proprias": [],
+      "pais_evento": "JP",
+      "pais_vitima": "JP",
+      "pais_ator": null,
+      "organizacoes": ["KDDI", "UQ WiMAX", "provedores móveis virtuais na rede UQ WiMAX"],
+      "vinculo_japao": "O Japão ocidental e a prefeitura de Osaka são localidades expressamente abrangidas no aviso.",
+      "indicadores": [
+        {"tipo": "rede_de_acesso", "valor": "UQ WiMAX e provedores móveis virtuais na sua rede", "fonte_id": "JP-UQ-KDDI", "papel": "infraestrutura_afetada"}
+      ],
+      "escopo": "TOTAL",
+      "variavel": "pacotes por sensor identificado por dia UTC no escopo TOTAL, como verificação de disponibilidade",
+      "mecanismo": "Redução temporária de acesso poderia retirar algumas fontes de uma série em resolução subdiária. O aviso documenta recuperação após 11 minutos no recorte UQ WiMAX.",
+      "direcao": null,
+      "observabilidade": "insuficiente",
+      "justificativa_observabilidade": "A interrupção documentada pode terminar dentro de uma fração de um dia. Uma diferença de medianas entre dias que exclui o dia da interrupção não representa o mecanismo.",
+      "alternativas": ["Mudança em outras redes de acesso, variação de coleta ou tráfego de origens sem relação com UQ WiMAX."],
+      "limitacoes": ["Dados diários sem resolução para 11 minutos; sem identificação de quais origens do telescópio passaram pela rede afetada."],
+      "fontes": [
+        {"id": "JP-UQ-KDDI", "url": "https://news.kddi.com/important/news/important_202312111289.html", "publicador": "KDDI e UQ Communications", "data_publicacao": "2023-12-11", "descricao": "Aviso de recuperação no recorte WiMAX. Lista Osaka e informa início 07:18 JST e fim 07:29 JST; outras classes de serviço não estão abrangidas por essa cronologia."}
+      ]
+    }
+  ]
+}

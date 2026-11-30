@@ -1,0 +1,77 @@
+{
+  "versao_config": "1.0.0",
+  "referencia": "marco_01_piloto_somente_leitura",
+  "banco": "outputs/analise_regional/regional.sqlite",
+  "regioes": [
+    "me-south-1"
+  ],
+  "inicio_utc": "2023-11-16",
+  "fim_utc": "2023-11-26",
+  "escopos": [
+    "TOTAL",
+    "TCP/80"
+  ],
+  "pontuacoes": [
+    {
+      "fonte_id": "exp04_if_regional",
+      "layout": "if_exp04",
+      "arquivo": "outputs/experimento_04/piloto/regional/modelo/pontuacoes.csv",
+      "escopos": [
+        "TOTAL"
+      ],
+      "versao_modelo": "exp04_piloto_if_regional",
+      "fim_ajuste_utc": "2023-11-15",
+      "metadados": "outputs/experimento_04/piloto/regional/modelo/resumo_modelo.json",
+      "preparacao": "outputs/experimento_04/piloto/auditoria/resumo_preparacao.json"
+    },
+    {
+      "fonte_id": "exp04_if_servicos",
+      "layout": "if_exp04",
+      "arquivo": "outputs/experimento_04/piloto/servicos/modelo/pontuacoes.csv",
+      "escopos": [
+        "TCP/80"
+      ],
+      "versao_modelo": "exp04_piloto_if_servicos",
+      "fim_ajuste_utc": "2023-11-15",
+      "metadados": "outputs/experimento_04/piloto/servicos/modelo/resumo_modelo.json",
+      "preparacao": "outputs/experimento_04/piloto/auditoria/resumo_preparacao.json"
+    },
+    {
+      "fonte_id": "exp06_nb2",
+      "layout": "nb2_exp06",
+      "arquivo": "outputs/experimento_06/painel_diario_referencias.csv",
+      "escopos": [
+        "TOTAL"
+      ],
+      "versao_modelo": "exp06_nb2_semanal",
+      "metadados": "outputs/experimento_06/resumo_experimento.json"
+    }
+  ],
+  "episodios": {
+    "fonte_id": "exp04_catalogo_episodios",
+    "arquivo": "outputs/experimento_04/piloto/catalogo/catalogo_episodios.csv",
+    "fonte_id_dias": "exp04_dias_episodios",
+    "arquivo_dias": "outputs/experimento_04/piloto/catalogo/dias_sinalizados_por_episodio.csv",
+    "namespace": "exp04_piloto",
+    "versoes_detector": {
+      "regional": "exp04_piloto_if_regional",
+      "servicos": "exp04_piloto_if_servicos"
+    }
+  },
+  "eventos": {
+    "fonte_id": "dataset_b_v02",
+    "pasta": "dados_externos/dataset_b_v02",
+    "versao_dataset": "dataset_b_v02"
+  },
+  "avaliacoes": {
+    "fonte_id": "exp06_efeitos",
+    "arquivo": "outputs/experimento_06/efeitos_por_evento_regiao.csv",
+    "versao_avaliador": "exp06_efeitos_publicados",
+    "janelas_dias": [
+      3,
+      7,
+      14
+    ],
+    "metadados": "outputs/experimento_06/resumo_experimento.json"
+  }
+}

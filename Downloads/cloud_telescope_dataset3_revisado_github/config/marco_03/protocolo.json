@@ -1,0 +1,13 @@
+{
+  "versao": "marco03.avaliacao.v1",
+  "raiz_saida": "outputs/marco_03",
+  "fase_22": "outputs/marco_02/fase_22",
+  "fase_23": "outputs/marco_02/fase_23",
+  "referencias_historicas": "outputs/experimento_06/painel_diario_referencias.csv",
+  "dataset_b": "dados_externos/dataset_b_v02",
+  "janelas_dias": [3, 7, 14],
+  "raio_controle_calendario_dias": 42,
+  "minimo_centros_descritivos": 2,
+  "bootstrap_replicas": 499,
+  "semente": 9137
+}

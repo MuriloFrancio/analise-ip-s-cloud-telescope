@@ -1,0 +1,20 @@
+# Marco 3 — plano de avaliação cronológica
+
+A unidade das taxas é o evento dentro de uma família de âncoras. A referência registrada é a análise principal. Ocorrência, divulgação e disponibilidade são sensibilidades documentais, com semântica e denominador próprios. Uma fonte adicional ou um sensor adicional fornece contexto ao mesmo evento. Uma mesma data pode conter vários eventos. A coluna de datas distintas explicita seu número.
+
+O catálogo IF de 660 episódios e a saída operacional ABC da Fase 2.2 são as fontes congeladas. Janelas simétricas e inclusivas de 3, 7 e 14 dias são sensibilidades herdadas. A compatibilidade temporal requer interseção com a janela, inclusive quando um episódio já estava ativo. A defasagem de início é medida à parte. O alcance geográfico é documental e a posição AWS identifica o sensor de destino.
+
+## Comparação com controles
+
+1. Tráfego TOTAL com calendário comum para a taxa temporal. Escopo de porta explícita para a família técnica exata. Somente protocolos de transporte documentados sustentam a família parcial. O efeito de taxa também é descritivo para protocolos, serviços e dados estatísticos anteriores ao período IF.
+2. Para o ponto de cada janela fixa-se a coorte de região e escopo com as (2w+1) decisões IF presentes. Uma âncora fora do período do detector ou uma janela sem coorte completa fica fora do denominador primário. Para a série, exigem-se os (w) dias válidos de cada lado do centro e mantém-se o dia zero separado.
+3. Os placebos conservam dia da semana, usam centros dentro de 42 dias e fora da janela sobreposta ao próprio evento. Cada centro deve cobrir todos os mesmos elementos da coorte observada. São comparados calendário, mesmo mês, mesma carga de eventos concorrentes e filtragem estrita de janelas de outros eventos. A concorrência usa referências registradas e intervalos inclusivos de (2w) de distância. A distribuição e a reutilização de datas são publicadas.
+4. A taxa de referência é a média das frequências de alerta por evento, cada qual calculada sobre seus centros válidos. O excesso compara as taxas observadas e de controle no mesmo subconjunto com pelo menos dois centros. Repetem-se comparações por horizonte, tipo de âncora e família. Os contrastes de calendário e os percentis dos efeitos placebo são descritivos.
+5. A sensibilidade de deslocamento comum usa o mesmo deslocamento semanal para todos os eventos do conjunto que dispõem de controles de calendário. Ela mantém as diferenças de datas no calendário e o compartilhamento das datas por todas as regiões. Só contribuem deslocamentos que satisfazem os critérios em todos esses eventos. Publica-se a distribuição se houver suporte. Dependência e tendências em uma amostra curta limitam a interpretação.
+6. As 3 janelas × 3 famílias × 4 tipos de âncoras formam até 36 comparações descritivas, com controles alternativos por comparação. Efeitos de região ou portos individuais são explorações adicionais. O catálogo foi selecionado documentalmente e a série tem mudanças temporais. A intercambialidade das datas é indeterminada. Valores-p, correção de multiplicidade e descoberta confirmatória ficam sem estimativa. Agrupamentos e percentis descritivos são reportados com suporte.
+
+O excesso é (G=R_{obs}-R_{ref}). O efeito da taxa é a mediana posterior de (log(1+Y/S)) menos a mediana anterior. Janelas com suporte podem usar a reamostragem em blocos de três dias herdada do Experimento 6, movendo todas as regiões juntas de cada lado. Os limites são condicionais à coorte e ao período, com poucos blocos nas janelas curtas.
+
+Para valores esperados NB2 no período IF, exige-se paridade de contagens, exposição, intervalo e resíduo antes de aceitar uma média ajustada do Experimento 6. As séries históricas desse experimento continuam identificadas com sua versão e servem como contexto para data ou porta sem cobertura IF.
+
+O desenho de controles por calendário foi consultado para orientar alternativas e suas limitações neste painel curto. [Janes, Sheppard e Lumley](https://pubmed.ncbi.nlm.nih.gov/16222160/) · [Exchangeability in the case-crossover design](https://pmc.ncbi.nlm.nih.gov/articles/PMC4190513/)

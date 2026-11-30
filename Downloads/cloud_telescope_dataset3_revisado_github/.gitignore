@@ -1,0 +1,18 @@
+# Dados e resultados locais (nao publicar no GitHub)
+data/
+outputs/
+*.pcap
+*.pcap.gz
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.zip
+
+# Arquivos temporarios
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env

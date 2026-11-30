@@ -1,0 +1,11 @@
+# Comparação de presença IPv4 em Osaka
+
+A comparação reproduz a hipótese e os centros de controle congelados no planejamento. O leitor confere os hashes dos dois arquivos antes de usar as datas e preserva todas as linhas do caso registrado. A janela principal é de sete dias antes e sete dias depois de 11/01/2024 UTC. Os horizontes de três e catorze dias e a âncora alternativa de 10/01 são sensibilidades.
+
+Cada dia pertence a um de três estados. Presença observada e ausência validada entram na medida. Uma linha bruta do índice em dia com cobertura inadequada permanece registrada separadamente. A série de proporções usa denominador fixo. Para horizonte de largura `w`, a diferença é `(n_pos − n_pre)/w`, em que cada numerador conta dias de presença validada. O dia zero é reportado à parte. A diferença aritmética exige ambos os lados completos. A comparação com controles também requer o dia zero válido conforme a regra de cobertura congelada.
+
+Centros antes e depois, intervalos de calendário, numeradores e afastamentos constam na tabela de placebos. Somente o conjunto formado por centros elegíveis no planejamento e com janelas validadas entra na referência. Um centro originalmente excluído permanece fora. Uma janela do controle com efeito mensurável continua documentada mesmo se falhar a comparabilidade da janela focal.
+
+Quantis q10, q50 e q90 são resumos descritivos com quatro centros válidos ou mais. A interpretação principal também exige pelo menos um centro de cada lado e duas janelas mutuamente disjuntas. A maior coleção de intervalos fechados sem interseção é escolhida em ordem cronológica. Janelas disjuntas ainda podem incorporar dependência serial. Uma faixa constante fica marcada como degenerada, ainda que seus quantis possam ser descritos.
+
+O contraste bilateral fora da faixa e com sinal estável nos horizontes nominais é uma alteração temporal descritiva. A âncora alternativa conserva sua própria classificação de suporte e seu sinal. Ausência validada na janela focal e falta de excesso diante dos placebos são resultados que limitam a hipótese de presença excepcional. A identidade do IPv4, sua presença observada e a correspondência com o acontecimento permanecem campos distintos.

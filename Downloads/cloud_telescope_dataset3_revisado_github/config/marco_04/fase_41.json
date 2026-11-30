@@ -1,0 +1,15 @@
+{
+  "versao": "marco04.evidencias.v1",
+  "versao_base": "dataset_b_v02",
+  "versao_saida": "dataset_b_v03",
+  "periodos": {
+    "principal": ["2023-10-01", "2024-02-29"],
+    "if_congelado": ["2023-12-01", "2024-02-29"],
+    "marco_parcial": ["2024-03-01", "2024-03-04"]
+  },
+  "kev": {
+    "commit": "a705bb0fa3ba6fc554cf8694c9c321364a4a094e",
+    "piloto_legado": "dados_externos/piloto_expansao_kev.json",
+    "campo_de_elegibilidade": "dateAdded"
+  }
+}

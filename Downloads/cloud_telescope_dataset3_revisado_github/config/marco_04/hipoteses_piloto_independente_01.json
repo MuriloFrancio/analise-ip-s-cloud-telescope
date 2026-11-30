@@ -1,0 +1,104 @@
+{
+  "versao": "marco04.piloto_independente_01.hipoteses.v1",
+  "consultada_em_utc": "2026-11-26",
+  "janela_primaria": 7,
+  "janelas_sensibilidade": [3, 14],
+  "calendario_if": {"inicio_utc": "2023-12-01", "fim_utc": "2024-02-29"},
+  "criterio_documental": [
+    "Evento local com serviço exato e mecanismo observável sustentados por fonte primária.",
+    "Na ausência desse caso, divulgação global e porta explicitamente documentada.",
+    "Prioridade à janela primária integral no calendário do IF, independentemente de detector por porta.",
+    "Desempate pela primeira data pública documentada, identificador do evento e escopo canônico."
+  ],
+  "lacuna_local": "O catálogo v03 não contém evento que associe localidade elegível a serviço exato e mecanismo verificável nos sensores de destino. A única hipótese regional explícita, Bahrein–me-south-1, é exploratória, fora do novo piloto e não possui porta documentada.",
+  "hipoteses": [
+    {
+      "evento_id": "CVE-2023-46604",
+      "categoria": "vulnerabilidade",
+      "contexto_geografico": "global",
+      "modo_escopo_documental": "divulgacao_global_tecnica",
+      "pais_evento": null,
+      "primeira_publica_documentada_utc": "2023-10-27",
+      "divulgacao_utc": "2023-10-27",
+      "ocorrencia_utc": null,
+      "primeira_exploracao_observada_utc": null,
+      "protocolo": "TCP",
+      "porta": 61616,
+      "servico_documentado": "Transporte TCP para ActiveMQ Classic/OpenWire, com 61616 nos exemplos oficiais.",
+      "direcao_prevista": "alta",
+      "fundamento_tecnico": "parcial",
+      "justificativa_tecnica": "Uma eventual onda de sondagens indiscriminadas depois da divulgação poderia elevar contagens de pacotes nessa porta. O exemplo do fornecedor identifica uma configuração do serviço, e a porta pode ser modificada ou usada por outras aplicações.",
+      "evidencia_documental_independente": "A identificação da divulgação e da configuração provém do publicador e do CVE Program, sem usar dados do telescópio.",
+      "fontes": [
+        {
+          "papel": "divulgacao_primaria",
+          "publicador": "Apache Software Foundation, aviso arquivado em oss-security",
+          "url": "https://www.openwall.com/lists/oss-security/2023/10/27/5",
+          "data_utc": "2023-10-27",
+          "instante_documentado_utc": "2023-10-27T14:44:26Z",
+          "evidencia": "O cabeçalho do comunicado identifica o projeto, o CVE e a data declarada da mensagem."
+        },
+        {
+          "papel": "registro_publico_cve",
+          "publicador": "CVE Program, registro mantido pela Apache",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2023-46604",
+          "data_utc": "2023-10-27",
+          "instante_documentado_utc": "2023-10-27T14:59:31.046Z",
+          "evidencia": "O campo cveMetadata.datePublished corrobora o dia da publicação. O CNA não informa datePublic em campo próprio."
+        },
+        {
+          "papel": "configuracao_primaria_servico",
+          "publicador": "Apache ActiveMQ Classic",
+          "url": "https://activemq.apache.org/components/classic/documentation/tcp-transport-reference",
+          "data_utc": null,
+          "instante_documentado_utc": null,
+          "evidencia": "A referência do transporte TCP usa 61616 em exemplos. A referência de configuração não data a divulgação."
+        }
+      ]
+    },
+    {
+      "evento_id": "CVE-2023-51467",
+      "categoria": "vulnerabilidade",
+      "contexto_geografico": "global",
+      "modo_escopo_documental": "divulgacao_global_tecnica",
+      "pais_evento": null,
+      "primeira_publica_documentada_utc": "2023-12-26",
+      "divulgacao_utc": "2023-12-26",
+      "ocorrencia_utc": null,
+      "primeira_exploracao_observada_utc": null,
+      "protocolo": "TCP",
+      "porta": 8443,
+      "servico_documentado": "HTTPS do Apache OFBiz, com 8443 como porta padrão configurável no guia do projeto.",
+      "direcao_prevista": "alta",
+      "fundamento_tecnico": "parcial",
+      "justificativa_tecnica": "Uma eventual onda de sondagens indiscriminadas depois da divulgação poderia elevar contagens de pacotes nessa porta. A porta HTTPS é compartilhada por diversos produtos e o agregado de destino carece da identificação do aplicativo.",
+      "evidencia_documental_independente": "A identificação da divulgação e da configuração provém do publicador e do CVE Program, sem usar dados do telescópio.",
+      "fontes": [
+        {
+          "papel": "divulgacao_primaria",
+          "publicador": "Apache Software Foundation, aviso arquivado em oss-security",
+          "url": "https://www.openwall.com/lists/oss-security/2023/12/26/3",
+          "data_utc": "2023-12-26",
+          "instante_documentado_utc": "2023-12-26T12:02:12Z",
+          "evidencia": "O cabeçalho do comunicado identifica o projeto, o CVE e a data declarada da mensagem."
+        },
+        {
+          "papel": "registro_publico_cve",
+          "publicador": "CVE Program, registro mantido pela Apache",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2023-51467",
+          "data_utc": "2023-12-26",
+          "instante_documentado_utc": "2023-12-26T14:46:59.800Z",
+          "evidencia": "O campo cveMetadata.datePublished corrobora o dia da publicação. O CNA não informa datePublic em campo próprio."
+        },
+        {
+          "papel": "configuracao_primaria_servico",
+          "publicador": "Apache OFBiz Technical Production Setup Guide",
+          "url": "https://cwiki.apache.org/confluence/spaces/OFBIZ/pages/7045138/Apache+OFBiz+Technical+Production+Setup+Guide",
+          "data_utc": null,
+          "instante_documentado_utc": null,
+          "evidencia": "O guia registra HTTPS 8443 nos padrões configuráveis. A referência de configuração não data a divulgação."
+        }
+      ]
+    }
+  ]
+}

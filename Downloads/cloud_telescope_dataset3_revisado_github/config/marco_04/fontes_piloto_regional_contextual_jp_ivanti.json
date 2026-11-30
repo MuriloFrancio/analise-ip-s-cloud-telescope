@@ -1,0 +1,68 @@
+{
+  "versao": "ivanti-japao.v1",
+  "pesquisa": {
+    "territorio": "JP",
+    "periodo_utc": ["2023-10-01", "2024-02-29"],
+    "consultas": [
+      "Dataset B v03 DISC-IVANTI-2024-01-10 e CVEs vinculados; busca JPCERT-AT-2024-0002, seção VII",
+      "JPCERT/CC relatório de tratamento de incidentes 2024 janeiro–março; documentação oficial de implantação HTTPS"
+    ]
+  },
+  "eventos": [
+    {
+      "id": "JP-IVANTI-2024-01-11",
+      "grupo_documental": "ivanti-2024-01-10-11",
+      "dataset_b_v03_ids": ["DISC-IVANTI-2024-01-10"],
+      "titulo": "Um caso japonês ligado à campanha contra gateways Ivanti",
+      "categoria": "exploracao_documentada",
+      "descricao": "O JPCERT/CC registra um caso doméstico em 11 de janeiro e um endereço IPv4 associado a comunicação suspeita no caso. O relatório trimestral corrobora múltiplos casos no Japão desde 11 de janeiro.",
+      "evento_utc": null,
+      "precisao_ocorrencia": "Data civil nominal de ocorrência 2024-01-11 na seção VII. Fuso e hora do caso não declarados. Não é o primeiro dia conhecido de exploração global.",
+      "precisao_ancora": "data_civil_fuso_indeterminado",
+      "publicacao_utc": null,
+      "data_publicacao_civil": "2024-01-11",
+      "publicacao_do_indicador_civil": "2024-01-15",
+      "ancora_utc": "2024-01-11",
+      "natureza_ancora": "dia_nominal_do_caso_domestico_no_jpcert",
+      "alternativa_fuso_utc": "2024-01-10",
+      "outras_ancoras_proprias": ["2024-01-10"],
+      "pais_evento": null,
+      "pais_vitima": "JP",
+      "pais_ator": null,
+      "organizacoes": ["JPCERT/CC", "Ivanti", "organização japonesa não identificada no comunicado"],
+      "vinculo_japao": "O JPCERT/CC registra o caso na seção sobre vítimas domésticas. A cidade e a infraestrutura da vítima não foram divulgadas. A infraestrutura da vítima não foi vinculada aos sensores de Osaka.",
+      "fonte_primaria_direta": true,
+      "especificidade_geografica": 2,
+      "indicadores": [
+        {"tipo": "ipv4", "valor": "89.233.109.77", "fonte_id": "JP-JPCERT-IVANTI-AT", "papel": "origem_aparente_suspeita_que_tambem_aparece_como_destino_no_relato"},
+        {"tipo": "produto", "valor": "Ivanti Connect Secure / Policy Secure", "fonte_id": "JP-JPCERT-IVANTI-AT", "papel": "servico_documentado_no_incidente"},
+        {"tipo": "referencia_vulnerabilidade", "valor": "CVE-2023-46805, CVE-2024-21887", "fonte_id": "JP-JPCERT-IVANTI-AT", "papel": "contexto_documental"},
+        {"tipo": "porta_configuracao", "valor": "TCP/443", "fonte_id": "JP-IVANTI-HTTPS", "papel": "porta_https_exemplificada_no_fornecedor_sem_confirmacao_para_o_ip_ou_o_caso"}
+      ],
+      "escopo": "TOTAL",
+      "tipo_medida": "presenca_ipv4_aparente",
+      "variavel": "presença diária binária, no índice regional de origem aparente, do único IPv4 que o JPCERT/CC documenta nesse caso",
+      "mecanismo": "Caso o endereço tenha gerado atividade adicional para outros destinos, ele pode aparecer como origem aparente no telescópio. Redirecionamento, desativação e filtragem podem reduzir a presença. Atividade dirigida apenas à vítima pode permanecer ausente. A direção líquida é aberta.",
+      "direcao": "bilateral",
+      "observabilidade": "parcial",
+      "justificativa_observabilidade": "O indicador público exato tem papel observável de origem aparente. O grão regional permite aferir presença diária. A medida não identifica produto, porta, volume do endereço, exploração ou atribuição de origem.",
+      "alternativas": [
+        "Endereço compartilhado, reatribuído ou reutilizado por infraestrutura sem relação com o caso.",
+        "Endereço falsificado, atividade de terceiros, filtragem, rotas ou rotação de sensores.",
+        "A campanha já existia antes do marco e o fuso da ocorrência não é preciso.",
+        "Ausência no destino sorteado mesmo que o caso relatado tenha ocorrido."
+      ],
+      "limitacoes": [
+        "Cobertura da busca por presença é condicional à exposição regional e à consistência do índice na futura extração.",
+        "O SQLite de portas e o índice de origens não preservam chave conjunta. TCP/443 serve apenas como descritor documental de configuração, sem atribuição ao IP.",
+        "As pontuações IF e referências NB2 congeladas não definem detector para presença deste IP.",
+        "Caso histórico, sem validação causal, atribuição de ator ou detecção de início de exploração."
+      ],
+      "fontes": [
+        {"id": "JP-JPCERT-IVANTI-AT", "url": "https://www.jpcert.or.jp/at/2024/at240002.html", "publicador": "JPCERT/CC", "data_publicacao": "2024-01-11", "descricao": "Aviso nacional. A revisão de 15 de janeiro acrescentou a seção VII, que situa o caso doméstico em 11 de janeiro e descreve o endereço de comunicação suspeita como possível origem e destino."},
+        {"id": "JP-JPCERT-IVANTI-TRIM", "url": "https://www.jpcert.or.jp/english/doc/IR_Report2023Q4_en.pdf", "publicador": "JPCERT/CC", "data_publicacao": "2024-06-06", "descricao": "Relatório primário de tratamento de incidentes do trimestre. Distingue o anúncio do fornecedor, o alerta japonês e confirma casos desde 11 de janeiro."},
+        {"id": "JP-IVANTI-HTTPS", "url": "https://help.ivanti.com/ps/help/en_US/ICS/vNow/depg_aws/appendixd.htm", "publicador": "Ivanti", "data_publicacao": null, "descricao": "Modelo de implantação do fornecedor exemplifica TCP/443 para HTTPS. É referência de configuração, sem relação de endereço, porta ou data de ataque."}
+      ]
+    }
+  ]
+}

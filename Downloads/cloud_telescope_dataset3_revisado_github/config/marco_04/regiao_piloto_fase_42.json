@@ -1,0 +1,12 @@
+{
+  "versao": "marco04.fase42.selecao.v1",
+  "escopos_base": ["TOTAL", "TCP", "UDP", "ICMP"],
+  "horizonte_elegibilidade_dias": 3,
+  "horizontes_sensibilidade_dias": [7, 14],
+  "raio_placebo_dias": 42,
+  "min_centros_placebo_elegibilidade": 2,
+  "min_centros_placebo_quantiles": 4,
+  "regioes_interesse_no_desempate": ["me-south-1", "sa-east-1"],
+  "max_regioes_transferencia_inicial": 2,
+  "priorizar_prefixos_destino_distintos_transferencia": true
+}

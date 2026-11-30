@@ -1,0 +1,55 @@
+{
+  "versao": "marco04.osaka-ipv4.observabilidade.v1",
+  "status": "diagnostico_e_proposta_com_metadados",
+  "regiao_aws_destino": "ap-northeast-3",
+  "evento_id": "JP-IVANTI-2024-01-11",
+  "ancora_civil_do_caso": "2024-01-11",
+  "publicacao_civil_do_aviso": "2024-01-11",
+  "publicacao_civil_atribuida_ao_indicador": "2024-01-15",
+  "ancoras_utc_planejadas": {"principal": "2024-01-11", "sensibilidade_fuso": "2024-01-10"},
+  "fonte_cronologia": "https://www.jpcert.or.jp/at/2024/at240002.html",
+  "consultou_quadros_pcap": false,
+  "consultou_indicador_em_tabela_de_origens": false,
+  "inspecao": {
+    "fonte_zip": "cloud_telescope_raw_dataset_3.zip",
+    "bytes_zip": 18068780503,
+    "membros_globais_pcap": 21326,
+    "membros_osaka_pcap_gzip_aes": 602,
+    "membros_osaka_ok_em_ambos_bancos": 602,
+    "membros_osaka_cruzando_datas_utc": 555,
+    "amplitude_maxima_em_dias_utc_de_um_membro": 2,
+    "membros_osaka_sem_faixa_utc_na_auditoria": 0,
+    "membros_osaka_ausentes_na_auditoria_ou_banco_regional": 0,
+    "fontes_arquivo": [
+      {"arquivo": "outputs/completo/auditoria/auditoria.sqlite", "tabela": "arquivos", "colunas": ["arquivo", "regiao", "status", "primeiro_ts", "ultimo_ts"], "uso": "extremos_de_timestamp_de_quadro_ja_gravados"},
+      {"arquivo": "outputs/analise_regional/regional.sqlite", "tabela": "arquivos", "colunas": ["arquivo", "regiao", "status", "pacotes_lidos", "pacotes_ipv4", "pacotes_sem_classe"], "uso": "metadados_ja_gravados_de_volume_e_status"},
+      {"arquivo": "outputs/marco_04/piloto_regional_contextual/datas_placebo_planejadas.csv", "uso": "conjuntos_de_janelas_dos_centros_elegiveis_ja_congelados"}
+    ],
+    "selecao_de_membros": "Somente Osaka. Deduplicação por nome. Interseção entre datas UTC solicitadas e intervalo derivado do menor e maior timestamp de quadro da auditoria preexistente. Intervalo de arquivo é aproximação conservadora para escolher candidatos, sem afirmar presença de quadros em todo o intervalo.",
+    "medida_bytes": "ZipInfo.compress_size inclui sobrecarga da camada externa. ZipInfo.file_size representa bytes entregues como fluxo gzip, antes da descompressão PCAP.",
+    "medida_quadros": "Soma histórica de pacotes_lidos nos membros candidatos. Inclui quadros de dias vizinhos e todas as origens. Mede custo esperado de leitura, não volume do indicador.",
+    "validacao_prevista": "Verificar timestamp de cada quadro, reconciliação com membros e classes do índice, sensores e presença congelada. Dia ausente ou arquivo parcial é lacuna."
+  },
+  "centros_placebo_planejados_por_ancora": {"3": 9, "7": 5, "14": 1},
+  "orcamento_por_recorte": [
+    {"recorte": "referencia_operacional_um_dia", "dia": "2024-01-11", "dias": 1, "membros": 10, "bytes_zip": 8504615, "bytes_gzip_apos_zip": 8504335, "quadros_previos": 259997},
+    {"recorte": "focal", "janela_dias": 3, "dias": 8, "inicio_utc": "2024-01-07", "fim_utc": "2024-01-14", "membros": 45, "bytes_zip": 39013753, "bytes_gzip_apos_zip": 39012493, "quadros_previos": 1280240},
+    {"recorte": "focal", "janela_dias": 7, "dias": 16, "inicio_utc": "2024-01-03", "fim_utc": "2024-01-18", "membros": 85, "bytes_zip": 80582129, "bytes_gzip_apos_zip": 80579749, "quadros_previos": 2705765},
+    {"recorte": "focal", "janela_dias": 14, "dias": 30, "inicio_utc": "2023-12-27", "fim_utc": "2024-01-25", "membros": 155, "bytes_zip": 155062416, "bytes_gzip_apos_zip": 155058076, "quadros_previos": 5245130},
+    {"recorte": "focal_e_placebos", "janela_dias": 3, "dias": 78, "inicio_utc": "2023-12-10", "fim_utc": "2024-02-25", "membros": 395, "bytes_zip": 384437430, "bytes_gzip_apos_zip": 384426370, "quadros_previos": 12877341},
+    {"recorte": "focal_e_placebos", "janela_dias": 7, "dias": 69, "inicio_utc": "2023-12-13", "fim_utc": "2024-02-29", "membros": 360, "bytes_zip": 356452661, "bytes_gzip_apos_zip": 356442581, "quadros_previos": 11943412},
+    {"recorte": "focal_e_placebos", "janela_dias": 14, "dias": 60, "inicio_utc": "2023-12-27", "fim_utc": "2024-02-29", "membros": 310, "bytes_zip": 316395782, "bytes_gzip_apos_zip": 316387102, "quadros_previos": 10710836},
+    {"recorte": "uniao_focal_e_placebos_de_todos_os_horizontes", "dias": 82, "membros": 415, "bytes_zip": 404363277, "bytes_gzip_apos_zip": 404351657, "quadros_previos": 13542843},
+    {"recorte": "osaka_inteiro_limite_de_custo", "dias": null, "membros": 602, "bytes_zip": 526853061, "bytes_gzip_apos_zip": 526836205, "quadros_previos": 17181241}
+  ],
+  "atributos": [
+    {"atributo": "presenca_ipv4_aparente_regiao_dia", "disponibilidade": "direta_condicional_a_cobertura_e_integridade", "origem": ["regional.ip_regiao_dia", "regional.sensor_dia"]},
+    {"atributo": "pacotes_ipv4_aparente_regiao_dia", "disponibilidade": "extracao_pontual", "origem": ["margens em populacao.origens, populacao.ip_dias e regional.diario"]},
+    {"atributo": "protocolo_e_portas_por_ipv4_regiao_dia", "disponibilidade": "extracao_pontual", "origem": ["margens em regional.portas_diarias e populacao.ip_portas"]},
+    {"atributo": "ipv4_destino_por_origem_e_hora", "disponibilidade": "extracao_pontual", "origem": ["regional.sensor_dia para exposição", "b1_regioes.eventos no recorte exclusivo da classe B1"]},
+    {"atributo": "flags_tcp_por_ipv4_regiao_dia", "disponibilidade": "extracao_pontual", "origem": ["margens em regional.portas_diarias, auditoria.por_hora e populacao.origens"]},
+    {"atributo": "ipv4_origem_por_hora_utc", "disponibilidade": "extracao_pontual", "origem": ["margens em auditoria.por_hora e extremos de captura em auditoria.arquivos"]},
+    {"atributo": "prefixo24_e_origens_distintas_por_destino_dia", "disponibilidade": "nova_agregacao_de_presenca", "origem": ["regional.ip_regiao_dia e índice idx_prefixo_diario"]},
+    {"atributo": "asn_pais_e_atribuicao_de_ator", "disponibilidade": "evidencia_historica_externa_necessaria", "origem": ["versão histórica de mapeamento por prefixo para rede e país, evidência independente para ator e relação com caso"]}
+  ]
+}

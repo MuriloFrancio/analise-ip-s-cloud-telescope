@@ -1,0 +1,26 @@
+{
+  "versao": "3.1.0",
+  "eventos": {
+    "pasta": "dados_externos/dataset_b_v02",
+    "fonte_id": "dataset_b_v02",
+    "versao_dataset": "dataset_b_v02"
+  },
+  "fase22": "outputs/marco_02/fase_22",
+  "fase23": "outputs/marco_02/fase_23",
+  "relatorio_marco02": "outputs/marco_02/relatorio_final_marco_02.md",
+  "contratos_marco01": "docs/marco_01_contratos.md",
+  "experimento06": "outputs/experimento_06",
+  "banco_regional": "outputs/analise_regional/regional.sqlite",
+  "saida": "outputs/marco_03/fase_31",
+  "alcance_contextual": {
+    "Global": "global",
+    "Infraestrutura global": "global",
+    "Oriente Médio": "regional",
+    "Bahrein": "local",
+    "Ucrânia": "local",
+    "Austrália": "local",
+    "Estados Unidos": "local",
+    "França": "local",
+    "Paquistão": "local"
+  }
+}

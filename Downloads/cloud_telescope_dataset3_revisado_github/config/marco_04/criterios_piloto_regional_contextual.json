@@ -1,0 +1,16 @@
+{
+  "versao": "marco04.regional-contextual.elegibilidade.v1",
+  "janela_primaria_dias": 7,
+  "janelas_sensibilidade_dias": [3, 14],
+  "raio_placebo_dias": 42,
+  "minimo_datas_controle": 4,
+  "minimo_janelas_disjuntas": 2,
+  "minimo_controle_por_lado": 1,
+  "semente_blocos": 42,
+  "observabilidade_ordem": ["direta", "parcial", "contextual", "insuficiente"],
+  "precisao_ordem": ["instante_documentado", "hora_aproximada_dia_documentado", "dia_documentado", "data_civil_fuso_indeterminado", "aproximada", "intervalo"],
+  "preciso_para_elegibilidade": ["instante_documentado", "hora_aproximada_dia_documentado", "dia_documentado", "data_civil_fuso_indeterminado"],
+  "termos_v03_por_territorio": {
+    "JP": ["JP", "Japão", "Japan", "Japanese", "Japonês", "Osaka", "Tóquio", "Tokyo", "Ishikawa", "Hokuriku", "JAXA"]
+  }
+}

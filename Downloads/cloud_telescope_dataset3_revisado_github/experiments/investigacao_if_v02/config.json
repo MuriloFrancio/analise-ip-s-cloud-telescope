@@ -1,0 +1,43 @@
+{
+  "versao": "investigacao_if.v02",
+  "origem": "outputs/validacao_if/v01",
+  "escopos": [
+    "TOTAL",
+    "TCP",
+    "UDP",
+    "ICMP"
+  ],
+  "configuracoes": [
+    "referencia",
+    "intensidade_dinamica",
+    "local",
+    "compartilhado_calibracao_regional"
+  ],
+  "limiares": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "semente_original": 42,
+  "sementes_ab": [
+    711,
+    2027
+  ],
+  "bootstrap_blocos_dias": [
+    3,
+    7,
+    14
+  ],
+  "bootstrap_replicas": 999,
+  "data_limite_escala": "2023-11-15",
+  "criterios_decisao": [
+    "coortes pareadas e precedência temporal",
+    "resolução de cauda explícita e suporte regional",
+    "ganho por família versus carga em originais",
+    "consistência entre regiões e sementes",
+    "atributos que sustentam inspeção de volume e composição",
+    "custo por janela e reprodutibilidade",
+    "aprovação confirmatória condicionada a novas datas e revisão natural"
+  ]
+}
+

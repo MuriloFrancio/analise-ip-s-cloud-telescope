@@ -1,0 +1,23 @@
+{
+  "versao": "marco2_caracterizacao_v1",
+  "banco": "outputs/analise_regional/regional.sqlite",
+  "regioes": "todas",
+  "inicio_utc": "2023-10-01",
+  "fim_utc": "2024-03-04",
+  "particoes": {
+    "treino_inicial": ["2023-10-01", "2023-11-15"],
+    "desenvolvimento": ["2023-11-16", "2024-01-31"],
+    "fevereiro_retrospectivo": ["2024-02-01", "2024-02-29"],
+    "marco_parcial": ["2024-03-01", "2024-03-04"]
+  },
+  "portas_por_protocolo": 2,
+  "janelas_historicas": {"7": 5, "15": 10},
+  "lags_dias": [1, 2, 3, 7, 14],
+  "calcular_ips_distintos": true,
+  "grupos_viabilidade": {
+    "intensidade": ["log1p_taxa_total"],
+    "intensidade_dinamica": ["log1p_taxa_total", "variacao_log_ontem", "variacao_log_7", "variacao_log_15", "iqr_log_15"],
+    "intensidade_dinamica_composicao": ["log1p_taxa_total", "variacao_log_ontem", "variacao_log_7", "variacao_log_15", "iqr_log_15", "proporcao_tcp", "proporcao_udp", "proporcao_icmp"],
+    "ampliado": ["log1p_taxa_total", "variacao_log_ontem", "variacao_log_7", "variacao_log_15", "iqr_log_15", "proporcao_tcp", "proporcao_udp", "proporcao_icmp", "portas_tcp_distintas", "portas_udp_distintas", "hhi_tcp", "hhi_udp", "log1p_ips_distintos"]
+  }
+}

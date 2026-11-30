@@ -1,0 +1,102 @@
+{
+  "versao": "marco04.piloto-independente.selecao.v1",
+  "semente": 7430,
+  "origem_semente": "Primeiros quatro caracteres decimais do identificador do briefing 7430fe7b-36aa-4161-930d-7fef3cd765dd",
+  "regioes_excluidas": [
+    "me-south-1"
+  ],
+  "periodo_captura_utc": [
+    "2023-10-01",
+    "2024-03-04"
+  ],
+  "periodo_if_utc": [
+    "2023-12-01",
+    "2024-02-29"
+  ],
+  "janela_dias": 7,
+  "raio_centros_dias": 42,
+  "minimo_centros_preferido": 4,
+  "forcas_servico_documental": [
+    "porta_padrao_documentada",
+    "porta_comum_configuravel",
+    "porta_exata_documentada"
+  ],
+  "geografia_aws": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+  "pais_por_regiao": {
+    "af-south-1": "ZA",
+    "ap-east-1": "HK",
+    "ap-northeast-1": "JP",
+    "ap-northeast-2": "KR",
+    "ap-northeast-3": "JP",
+    "ap-south-1": "IN",
+    "ap-south-2": "IN",
+    "ap-southeast-1": "SG",
+    "ap-southeast-2": "AU",
+    "ap-southeast-3": "ID",
+    "ca-central-1": "CA",
+    "eu-central-1": "DE",
+    "eu-central-2": "CH",
+    "eu-north-1": "SE",
+    "eu-south-1": "IT",
+    "eu-south-2": "ES",
+    "eu-west-1": "IE",
+    "eu-west-2": "GB",
+    "eu-west-3": "FR",
+    "me-central-1": "AE",
+    "me-south-1": "BH",
+    "sa-east-1": "BR",
+    "us-east-1": "US",
+    "us-east-2": "US",
+    "us-west-1": "US",
+    "us-west-2": "US"
+  },
+  "rotulos_geograficos_locais": {
+    "AU": [
+      "Austrália"
+    ],
+    "BH": [
+      "Bahrein",
+      "Bahrain"
+    ],
+    "BR": [
+      "Brasil",
+      "Brazil"
+    ],
+    "FR": [
+      "França",
+      "France"
+    ],
+    "IL": [
+      "Israel"
+    ],
+    "PK": [
+      "Paquistão",
+      "Pakistan"
+    ],
+    "UA": [
+      "Ucrânia",
+      "Ukraine"
+    ],
+    "US": [
+      "Estados Unidos",
+      "United States"
+    ]
+  },
+  "categorias_divulgacao_tecnica": [
+    "vulnerabilidade",
+    "divulgacao_tecnica",
+    "alerta_seguranca"
+  ],
+  "rotulos_contexto_global": [
+    "Global",
+    "Infraestrutura global",
+    "Empresa de alcance global",
+    "Distribuído",
+    "Roteadores distribuídos"
+  ],
+  "status_documentais": [
+    "verificado_evento",
+    "metadado_primario_verificado",
+    "metadado_observatorio_verificado"
+  ]
+}

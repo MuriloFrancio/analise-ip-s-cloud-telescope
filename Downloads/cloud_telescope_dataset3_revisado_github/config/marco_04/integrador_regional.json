@@ -1,0 +1,16 @@
+{
+  "versao": "marco04.integrador_regional.v1",
+  "regiao_desenvolvimento": "ap-northeast-3",
+  "configuracao_referencias": "config/marco_04/fase_42.json",
+  "pasta_catalogo": "outputs/marco_04/piloto_regional_contextual",
+  "pasta_evidencia_ipv4_osaka": "outputs/marco_04/osaka_investigacao_ipv4_v01",
+  "janela_primaria": 7,
+  "janelas": [3, 7, 14],
+  "raio_controles": 42,
+  "minimo_centros_descritivo": 2,
+  "minimo_centros_contraste": 4,
+  "minimo_janelas_disjuntas_contraste": 2,
+  "bloco_reamostragem_dias": 3,
+  "replicas": 499,
+  "semente": 4219
+}

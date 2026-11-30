@@ -1,0 +1,39 @@
+{
+  "versao": "validacao_if.v01",
+  "config_historica": "config/marco_02/fase_22.json",
+  "escopos_principais": ["TOTAL", "TCP", "UDP", "ICMP"],
+  "escopo_complementar": "UDP/53",
+  "configuracoes_por_escopo": {
+    "principal": ["referencia", "local", "intensidade_dinamica", "semente_711", "semente_2027"],
+    "TOTAL_adicionais": ["calibracao_28d", "local_calibracao_28d", "local_711", "local_2027", "normalizacao_regional", "arvores_50", "arvores_200", "compartilhado_calibracao_regional"],
+    "servico": ["referencia"]
+  },
+  "selecao_piloto": {
+    "duracao_integral_dias": 156,
+    "inicio_treino_escala": "2023-10-01",
+    "fim_treino_escala": "2023-11-15",
+    "min_sensores_treino": 4,
+    "ranking": ["dias_com_quatro_escopos_positivos_desc", "sensor_dias_treino_desc", "diversidade_mediana_desc", "regiao_asc"],
+    "elegibilidade": "cobertura integral, mínimo de sensores no treino e diversidade mediana de protocolo ao menos mediana entre as regiões com cobertura integral"
+  },
+  "sentinelas": ["menor_cobertura_integral", "maior_sensor_dias_treino", "menor_entropia_entre_cobertas"],
+  "replicas_sinteticas_por_estrato": 6,
+  "duracoes_sinteticas": {
+    "aumento": [1],
+    "reducao": [1],
+    "persistencia": [3, 7],
+    "rampa": [7],
+    "composicao": [1, 3],
+    "concentracao": [1, 3],
+    "participacao_servico": [1, 3]
+  },
+  "criterios": {
+    "cobertura_minima_pontuacao_piloto": 0.9,
+    "spearman_mediano_entre_sementes_por_escopo": 0.85,
+    "dias_minimos_no_estrato_sintetico_do_gate": 10,
+    "exigir_ic95_inferior_positivo_em_familias_distintas": 2,
+    "raio_contexto_dias": 7
+  },
+  "semente_verificacao": 42
+}
+

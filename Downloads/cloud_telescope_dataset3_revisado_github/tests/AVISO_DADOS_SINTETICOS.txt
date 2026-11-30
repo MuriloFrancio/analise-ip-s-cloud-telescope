@@ -1,0 +1,1 @@
+O arquivo SQLite e a pasta saida_sintetica usados no teste local NAO fazem parte do dataset real. Nenhum resultado foi obtido a partir do banco real do usuario neste ambiente. O codigo usou estas amostras apenas para garantir estrutura e formulas.

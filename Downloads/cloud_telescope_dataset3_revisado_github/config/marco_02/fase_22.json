@@ -1,0 +1,172 @@
+{
+  "versao": "2.2.0",
+  "phase21": "outputs/marco_02/fase_21",
+  "ate_escala_sintetica": "2023-11-15",
+  "calibracao_dias": 14,
+  "min_datas_treino": 14,
+  "min_datas_calibracao": 10,
+  "janelas": {
+    "curta": 7,
+    "curta_min": 5,
+    "longa": 15,
+    "longa_min": 10
+  },
+  "periodos": [
+    {
+      "periodo": "desenvolvimento",
+      "inicio_utc": "2023-12-01",
+      "fim_utc": "2024-01-31"
+    },
+    {
+      "periodo": "retrospectivo",
+      "inicio_utc": "2024-02-01",
+      "fim_utc": "2024-02-29"
+    }
+  ],
+  "dias_bloco": 14,
+  "sinais": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "semente_sintetica": {
+    "desenvolvimento": 6131,
+    "retrospectivo": 8131
+  },
+  "replicas_sinteticas_por_estrato": 18,
+  "duracoes_sinteticas": {
+    "aumento": [1],
+    "reducao": [1],
+    "persistencia": [3, 7],
+    "composicao": [1, 3],
+    "concentracao": [1, 3]
+  },
+  "quantis_magnitude": [
+    0.75,
+    0.95
+  ],
+  "bootstrap_dias": [
+    3,
+    7,
+    14
+  ],
+  "bootstrap_replicas": 999,
+  "bloco_bootstrap_sintetico": 7,
+  "piloto": {
+    "regioes": 2,
+    "dias": 14
+  },
+  "ja_publicado_exp6": "scripts/experimento06_referencias.py",
+  "modelo_operacional": "referencia",
+  "referencia": {
+    "id": "referencia",
+    "estrategia": "compartilhado",
+    "grupo": "ABC",
+    "n_estimators": 100,
+    "max_samples": "auto",
+    "max_features": 1.0,
+    "semente": 42,
+    "historico_dias": null,
+    "gap_dias": 0
+  },
+  "variacoes": [
+    {
+      "id": "local",
+      "estrategia": "regional"
+    },
+    {
+      "id": "normalizacao_regional",
+      "grupo": "ABC_N"
+    },
+    {
+      "id": "somente_intensidade",
+      "grupo": "A"
+    },
+    {
+      "id": "intensidade_dinamica",
+      "grupo": "AB"
+    },
+    {
+      "id": "ampliado_origens",
+      "grupo": "ABCD"
+    },
+    {
+      "id": "taxa_bruta",
+      "grupo": "ABC_BRUTO"
+    },
+    {
+      "id": "arvores_50",
+      "n_estimators": 50
+    },
+    {
+      "id": "arvores_200",
+      "n_estimators": 200
+    },
+    {
+      "id": "amostra_64",
+      "max_samples": 64
+    },
+    {
+      "id": "amostra_128",
+      "max_samples": 128
+    },
+    {
+      "id": "subconjunto_atributos",
+      "max_features": 0.6
+    },
+    {
+      "id": "historico_28d",
+      "historico_dias": 28
+    },
+    {
+      "id": "historico_56d",
+      "historico_dias": 56
+    },
+    {
+      "id": "gap_2d",
+      "gap_dias": 2
+    },
+    {
+      "id": "calibracao_28d",
+      "calibracao_dias": 28
+    },
+    {
+      "id": "local_calibracao_28d",
+      "estrategia": "regional",
+      "calibracao_dias": 28
+    },
+    {
+      "id": "semente_711",
+      "semente": 711
+    },
+    {
+      "id": "semente_2027",
+      "semente": 2027
+    },
+    {
+      "id": "local_711",
+      "estrategia": "regional",
+      "semente": 711
+    },
+    {
+      "id": "local_2027",
+      "estrategia": "regional",
+      "semente": 2027
+    }
+  ],
+  "escopos_protocolo": [
+    "TCP",
+    "UDP",
+    "ICMP"
+  ],
+  "limiar_referencia_robusta": 0.05,
+  "janela_referencia_robusta_dias": 56,
+  "min_dias_referencia_robusta": 14,
+  "amostra_humana": {
+    "por_estrato": 6,
+    "raio_dias": 7,
+    "semente": 5607
+  },
+  "fonte_id_if": "marco02_if",
+  "fonte_id_nb2": "marco02_nb2"
+}

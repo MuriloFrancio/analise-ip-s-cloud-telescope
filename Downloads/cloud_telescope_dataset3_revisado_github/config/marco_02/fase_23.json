@@ -1,0 +1,11 @@
+{
+  "versao_consolidacao": "marco02.episodios.v1",
+  "namespace": "marco02_fase23",
+  "fonte_id": "marco02_fase22_operacional",
+  "status_catalogo": "experimental",
+  "orcamentos_pct": [2, 5, 10],
+  "orcamento_catalogo_pct": 5,
+  "hiatos_dias": [0, 1, 2],
+  "hiato_catalogo_dias": 0,
+  "dias_contexto_grafico": 7
+}
