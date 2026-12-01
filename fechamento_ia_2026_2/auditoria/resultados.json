@@ -1,0 +1,324 @@
+{
+  "arquivos_academicos": {
+    "entrega_final_ia_2026_2/revisao_validacao_if_v01/verificacao.json": "f255dbf30df1288c32d49a8d7c5e6358f4b5fa17ff0f8bd483fbc4a6178618c6",
+    "entrega_final_ia_2026_2/verificacao_entrega.json": "0528f5fc7f5ad0769ff3bb84646adcb0f7d0237ae6dc1813a66ce93a2ded4541"
+  },
+  "casos": {
+    "artefatos_casos_identicos": 18,
+    "campos_de_mediana_validos": 20,
+    "csvs_investigados": 10,
+    "duplicatas_removidas": 20,
+    "fichas": 10,
+    "linhas_atributos_antes": 180,
+    "linhas_atributos_depois": 160,
+    "mudaram": [
+      "atributos.csv",
+      "casos.csv"
+    ],
+    "n_escores_ou_rotulos_alterados": 0,
+    "n_treinamentos": 0
+  },
+  "classificacao": "Pronto com ressalvas documentadas",
+  "comparacoes_publicadas": {
+    "contrastes_mesma_floresta": [
+      {
+        "a": "compartilhada_28_mais_um",
+        "alfa_pct": 5,
+        "b": "regional_28_mais_um",
+        "coorte": "rede",
+        "diferenca_ganho_por_data_b_menos_a": 0.009326541580269186,
+        "floresta_pai": "calibracao_28d",
+        "ic95_inf": -0.0074820447706267276,
+        "ic95_sup": 0.021996255435754446,
+        "n_apenas_a_recupera": 111,
+        "n_apenas_b_recupera": 236,
+        "n_blocos": 8,
+        "n_casos_previstos": 3432,
+        "n_datas_inicio": 62,
+        "n_originais_a": 230,
+        "n_originais_b": 344,
+        "n_pares_completos": 3246,
+        "n_recuperados_a": 279,
+        "n_recuperados_b": 404,
+        "periodo": "desenvolvimento"
+      },
+      {
+        "a": "compartilhada_28_mais_um",
+        "alfa_pct": 5,
+        "b": "regional_28_mais_um",
+        "coorte": "rede",
+        "diferenca_ganho_por_data_b_menos_a": 0.062204922132715355,
+        "floresta_pai": "calibracao_28d",
+        "ic95_inf": 0.05061731896725866,
+        "ic95_sup": 0.07613007790090308,
+        "n_apenas_a_recupera": 181,
+        "n_apenas_b_recupera": 449,
+        "n_blocos": 4,
+        "n_casos_previstos": 3432,
+        "n_datas_inicio": 29,
+        "n_originais_a": 262,
+        "n_originais_b": 331,
+        "n_pares_completos": 3432,
+        "n_recuperados_a": 337,
+        "n_recuperados_b": 605,
+        "periodo": "retrospectivo"
+      },
+      {
+        "a": "compartilhada_28_mais_um",
+        "alfa_pct": 5,
+        "b": "regional_28_mais_um",
+        "coorte": "fora_piloto",
+        "diferenca_ganho_por_data_b_menos_a": 0.011821372840117233,
+        "floresta_pai": "calibracao_28d",
+        "ic95_inf": -0.004509850807093301,
+        "ic95_sup": 0.025014237252335658,
+        "n_apenas_a_recupera": 111,
+        "n_apenas_b_recupera": 230,
+        "n_blocos": 8,
+        "n_casos_previstos": 3300,
+        "n_datas_inicio": 62,
+        "n_originais_a": 230,
+        "n_originais_b": 330,
+        "n_pares_completos": 3114,
+        "n_recuperados_a": 276,
+        "n_recuperados_b": 395,
+        "periodo": "desenvolvimento"
+      },
+      {
+        "a": "compartilhada_28_mais_um",
+        "alfa_pct": 5,
+        "b": "regional_28_mais_um",
+        "coorte": "fora_piloto",
+        "diferenca_ganho_por_data_b_menos_a": 0.06154581378668646,
+        "floresta_pai": "calibracao_28d",
+        "ic95_inf": 0.05010857909428067,
+        "ic95_sup": 0.07603307653704836,
+        "n_apenas_a_recupera": 181,
+        "n_apenas_b_recupera": 441,
+        "n_blocos": 4,
+        "n_casos_previstos": 3300,
+        "n_datas_inicio": 29,
+        "n_originais_a": 262,
+        "n_originais_b": 331,
+        "n_pares_completos": 3300,
+        "n_recuperados_a": 337,
+        "n_recuperados_b": 597,
+        "periodo": "retrospectivo"
+      }
+    ],
+    "coorte_sintetica_fevereiro": {
+      "abc28_regional_mais_um": {
+        "blocos_disjuntos": 4,
+        "ganho_por_data": 0.08233584148368198,
+        "ic95_inf": 0.07000346670762325,
+        "ic95_sup": 0.09418967228981502,
+        "n_casos": 3432,
+        "n_datas_inicio": 29,
+        "n_injetados": 605,
+        "n_originais": 331
+      },
+      "compartilhado_calibracao_regional": {
+        "blocos_disjuntos": 4,
+        "ganho_por_data": 0.1333104836432131,
+        "ic95_inf": 0.12399979239525923,
+        "ic95_sup": 0.1411519656575752,
+        "n_casos": 3432,
+        "n_datas_inicio": 29,
+        "n_injetados": 970,
+        "n_originais": 509
+      },
+      "intensidade_dinamica": {
+        "blocos_disjuntos": 4,
+        "ganho_por_data": 0.0872607179851436,
+        "ic95_inf": 0.07782682566172593,
+        "ic95_sup": 0.0976050135760028,
+        "n_casos": 3432,
+        "n_datas_inicio": 29,
+        "n_injetados": 571,
+        "n_originais": 263
+      },
+      "local": {
+        "blocos_disjuntos": 4,
+        "ganho_por_data": 0.10641021696703085,
+        "ic95_inf": 0.0876174910027817,
+        "ic95_sup": 0.129086442382444,
+        "n_casos": 3432,
+        "n_datas_inicio": 29,
+        "n_injetados": 1310,
+        "n_originais": 961
+      },
+      "referencia": {
+        "blocos_disjuntos": 4,
+        "ganho_por_data": 0.01584361547240253,
+        "ic95_inf": 0.009135713860965027,
+        "ic95_sup": 0.02705236381284064,
+        "n_casos": 3432,
+        "n_datas_inicio": 29,
+        "n_injetados": 233,
+        "n_originais": 175
+      }
+    },
+    "if_nb2_historico_fase_22": {
+      "ambos": 9,
+      "bloco_dias": 7,
+      "dif_taxa_if_menos_ref": -0.054376657824933686,
+      "dif_taxa_media_datas": -0.054376657824933686,
+      "escopo": "TOTAL",
+      "ic95_dif_inf": -0.07957559681697614,
+      "ic95_dif_sup": -0.023872679045092837,
+      "n_blocos_disjuntos": 4,
+      "n_comum": 754,
+      "n_datas": 29,
+      "nenhum": 662,
+      "periodo": "retrospectivo",
+      "referencia": "anomalia_nb2",
+      "so_if": 21,
+      "so_referencia": 62
+    },
+    "piloto_calibracao": {
+      "compartilhada": {
+        "n_originais": 0,
+        "n_pares": 132,
+        "n_recuperados": 0
+      },
+      "regional": {
+        "n_originais": 0,
+        "n_pares": 132,
+        "n_recuperados": 28
+      }
+    }
+  },
+  "dashboard": {
+    "alertas_abertos": 35,
+    "combinacoes_regiao_periodo": 130,
+    "decisoes_fevereiro": 754,
+    "estados": [
+      {
+        "dia": "2024-03-04",
+        "estado": "Sem captura",
+        "regiao": "af-south-1"
+      },
+      {
+        "dia": "2023-12-20",
+        "estado": "Reserva insuficiente",
+        "regiao": "ap-northeast-3"
+      },
+      {
+        "dia": "2023-12-10",
+        "estado": "Sem escore",
+        "regiao": "ap-northeast-2"
+      },
+      {
+        "dia": "2023-10-01",
+        "estado": "Fora da avaliação",
+        "regiao": "af-south-1"
+      },
+      {
+        "dia": "2023-12-01",
+        "estado": "Sem alerta",
+        "regiao": "af-south-1"
+      }
+    ],
+    "motor": "Microsoft Edge headless",
+    "periodos": 5,
+    "protocolo": "file:",
+    "regioes": 26,
+    "regioes_com_alerta_fevereiro": 12,
+    "status": "aprovada"
+  },
+  "n_artefatos_reproduzidos": 21,
+  "n_artefatos_v03_preservados": 68,
+  "reproducao_casos": "identica_byte_a_byte",
+  "reproducao_estabilidade_v03_preservada": {
+    "csvs_equivalentes": 8,
+    "csvs_identicos": 8
+  },
+  "testes_aprovados": 218,
+  "trafego_e_denominadores": {
+    "alertas_caracterizados": 142,
+    "alertas_fev_com_extremos_descritivos": 32,
+    "alertas_fev_por_regiao": {
+      "af-south-1": 0,
+      "ap-east-1": 1,
+      "ap-northeast-1": 1,
+      "ap-northeast-2": 7,
+      "ap-northeast-3": 1,
+      "ap-south-1": 5,
+      "ap-south-2": 0,
+      "ap-southeast-1": 0,
+      "ap-southeast-2": 4,
+      "ap-southeast-3": 3,
+      "ca-central-1": 0,
+      "eu-central-1": 0,
+      "eu-central-2": 0,
+      "eu-north-1": 0,
+      "eu-south-1": 0,
+      "eu-south-2": 3,
+      "eu-west-1": 4,
+      "eu-west-2": 0,
+      "eu-west-3": 0,
+      "me-central-1": 0,
+      "me-south-1": 0,
+      "sa-east-1": 0,
+      "us-east-1": 0,
+      "us-east-2": 1,
+      "us-west-1": 4,
+      "us-west-2": 1
+    },
+    "alertas_por_semente": {
+      "2027": 41,
+      "42": 35,
+      "711": 44
+    },
+    "chaves_fev_com_extremos_descritivos": 222,
+    "decisoes_por_numero_de_sementes_alertadas": {
+      "0": 694,
+      "1": 24,
+      "2": 12,
+      "3": 24
+    },
+    "dias_regiao_com_captura": 3972,
+    "dias_regiao_previstos": 4056,
+    "fontes_sha256": {
+      "outputs/investigacao_if_v02/calibracao/escores_naturais.csv": "3de6e1844fecd594f8c71f0059c994da028abd023da76899526c3c2313449b04",
+      "outputs/investigacao_if_v02/calibracao/janelas.csv": "2ad55e6992d3244faff9ae3777b1bac169037168cea1895eb4c35d20046b75b4",
+      "outputs/investigacao_if_v02/candidato/pontuacoes_testes_sementes.csv": "c7ea5d99682a9f7e325390dfba53d46602dddacf89dbaffb927165ad7f1d1680",
+      "outputs/investigacao_if_v02/decisao_configuracao.json": "8be9324a52cb29ca56bdd2e615b08248978c4fc0468aae6216c964e379f35036",
+      "outputs/marco_02/fase_21/escopos_selecionados.csv": "569748190c6e0b7282e6e96bb910e0a7d5ba414c8dc06a4d5fc4d1e1268ddfc7",
+      "outputs/marco_02/fase_21/gate_verificacao_fase21.json": "16bee1aa7b1e96c32a77afc6eba935179adb2ffc4744218f6da1d0deaeba3301",
+      "outputs/marco_02/fase_21/metricas_portas_diarias.csv": "535f53191819094e374c0c62fe9946ad4bc01014f9c79d965a272cbe247a8027",
+      "outputs/marco_02/fase_21/painel_atributos_diarios.csv": "662968bc913afba19ac80ae9878aef23e60744c9a7efbb36138cf25f1490b261",
+      "outputs/marco_02/fase_21/resumo_caracterizacao.json": "5c23a4c8ae3b5c9a471fee7ecec909f2014e576fb66c9527c5074990a8b66290",
+      "outputs/marco_02/fase_21/series_contrato.csv": "69c24d6930de61b63d040875ec2caee6f275cdcb8fb8021cf06db8258e581e78",
+      "outputs/marco_02/fase_21/series_servicos_contrato.csv": "e08eef484609302f733d7e72401a26cdac0efda30ebb065db32729c22aa72569",
+      "outputs/validacao_if/v01/piloto/cortes_temporais.csv": "3626d6527a203bb0ce2c81895203e2fac7df77852ab82c3a7721ae393a0ad11b",
+      "outputs/validacao_if/v01/piloto/pontuacoes.csv": "527ca39aa39f6bdc04a483822a5d5e4c62ec9a0feee27403eb5a0460ef436a6e",
+      "outputs/validacao_if/v01/replicacao/cortes_temporais.csv": "a1f05e18a1c65973917f43ccef1623f4c473ca136f796577a33624508e6505cf",
+      "outputs/validacao_if/v01/replicacao/pontuacoes.csv": "eb442fd48758d8bc5c2321412da28529847bfa042d8168c80c09c926dc61f08d",
+      "outputs/validacao_if/v01/sentinelas/cortes_temporais.csv": "6c075ae6ccbd8d6828d10fd12624a5b4d3f4bedcb8aab3336f63f5a172b348ab",
+      "outputs/validacao_if/v01/sentinelas/pontuacoes.csv": "03a1c20366c8337c976263c1426e2428d9f100fd5b78818c0cd810301e242d89"
+    },
+    "lacunas": 84,
+    "pacotes_total_ipv4_local": 541251661,
+    "periodos": {
+      "desenvolvimento": {
+        "alertas": 107,
+        "chaves": 1612,
+        "decisoes": 1522,
+        "escores": 1568
+      },
+      "retrospectivo": {
+        "alertas": 35,
+        "chaves": 754,
+        "decisoes": 754,
+        "escores": 754
+      }
+    },
+    "primeiro_dia_utc": "2023-10-01",
+    "regioes": 26,
+    "regioes_com_alertas_fev": 12,
+    "sensor_dias": 22731,
+    "ultimo_dia_utc": "2024-03-04"
+  },
+  "validacao_temporal_independente": false
+}

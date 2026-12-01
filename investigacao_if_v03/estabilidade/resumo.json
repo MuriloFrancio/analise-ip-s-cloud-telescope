@@ -1,0 +1,76 @@
+{
+  "versao": "investigacao_if.v03.estabilidade",
+  "escopo": "TOTAL",
+  "candidato": "abc28_regional_mais_um",
+  "sementes": [
+    42,
+    711,
+    2027
+  ],
+  "n_regioes": 26,
+  "n_ajustes_novos": 0,
+  "n_chaves_regiao_dia": 2366,
+  "n_chaves_dia_semente": 7098,
+  "n_decisoes_reproduzidas": 6828,
+  "n_dias_semente_com_corte_sem_escore": 18,
+  "n_pares_conferidos_v02": 156,
+  "n_blocos_com_coortes_identicas": 8,
+  "n_janelas_retrospectivas": 3,
+  "ultimo_bloco_retro_dias": 1,
+  "regioes_prioritarias": [
+    "us-west-1",
+    "eu-south-1",
+    "me-central-1",
+    "ca-central-1",
+    "eu-west-1"
+  ],
+  "retrospectivo": {
+    "n_datas_por_regiao": 29,
+    "n_alertas_por_semente": {
+      "42": 35,
+      "711": 44,
+      "2027": 41
+    },
+    "n_regioes_spearman": 26,
+    "n_regioes_jaccard": 13,
+    "spearman_mediana_regioes": 0.8071428571428569,
+    "n_alertas_unanimes": 24,
+    "n_alertas_divergentes": 36,
+    "n_regioes_sem_alertas_tres_sementes": 13
+  },
+  "interpretacao": {
+    "pareamento": "Mesmas chaves e SHA de treino/reserva nas três sementes. A dependência temporal continua.",
+    "escores": "Spearman usa postos com empates médios e exige três escores comuns e variação em ambos os vetores. O resumo por bloco separa as florestas do calendário.",
+    "decisoes": "Jaccard fica ausente quando a união dos alertas está vazia. Cobertura, escore disponível e decisão disponível são diferentes.",
+    "cruzamento": "Para cada par de sementes, comparam-se as duas decisões nativas e as duas combinações cruzadas usando escore > corte. Somente escore ou somente corte indica mudança isolada em algum dos dois níveis da outra variável. Compensação indica diagonais iguais com mudança em combinações cruzadas. Diagnóstico aritmético sem recalibração ou decisão operacional.",
+    "magnitude": "Amplitude é máximo menos mínimo entre sementes na mesma chave. IQR usa a distribuição temporal da mediana dos três escores da região. Comparação exploratória entre escores na mesma orientação.",
+    "atributos": "Desvio relativo de taxa, diferença diária log e margem nos estratos são absolutos. HHI e proporções mantêm sua escala original. Estratos condicionados pela decisão e sem interpretação causal.",
+    "alcance": "Fevereiro é retrospectivo, com 29 dias correlacionados, dois blocos de 14 dias e um de um dia. Consistência entre sementes não mede acerto em anomalias reais."
+  },
+  "fontes_sha256": {
+    "outputs/marco_02/fase_21/escopos_selecionados.csv": "569748190c6e0b7282e6e96bb910e0a7d5ba414c8dc06a4d5fc4d1e1268ddfc7",
+    "outputs/marco_02/fase_21/metricas_portas_diarias.csv": "535f53191819094e374c0c62fe9946ad4bc01014f9c79d965a272cbe247a8027",
+    "outputs/marco_02/fase_21/painel_atributos_diarios.csv": "662968bc913afba19ac80ae9878aef23e60744c9a7efbb36138cf25f1490b261",
+    "outputs/marco_02/fase_21/series_contrato.csv": "69c24d6930de61b63d040875ec2caee6f275cdcb8fb8021cf06db8258e581e78",
+    "outputs/marco_02/fase_21/series_servicos_contrato.csv": "e08eef484609302f733d7e72401a26cdac0efda30ebb065db32729c22aa72569",
+    "outputs/marco_02/fase_21/resumo_caracterizacao.json": "5c23a4c8ae3b5c9a471fee7ecec909f2014e576fb66c9527c5074990a8b66290",
+    "outputs/marco_02/fase_21/gate_verificacao_fase21.json": "16bee1aa7b1e96c32a77afc6eba935179adb2ffc4744218f6da1d0deaeba3301",
+    "outputs/investigacao_if_v02/candidato/pontuacoes_testes_sementes.csv": "c7ea5d99682a9f7e325390dfba53d46602dddacf89dbaffb927165ad7f1d1680",
+    "outputs/investigacao_if_v02/candidato/cortes_testes_sementes.csv": "9d4aa2535e2e0c5c71ce4de9648458a18091b266f304a9c467227e6722739874",
+    "outputs/investigacao_if_v02/candidato/estabilidade_sementes.csv": "fac078609db042e9813de84dffca8000eebecd0806ec30e8fab62cd2de7b0bdc",
+    "outputs/marco_02/fase_22/auditoria_vazamento_temporal.csv": "98a822646622892cc78a63db1a74f4b21f0ba89bf1fe7133e2b3ccdd8f0dc9e5"
+  },
+  "codigo_sha256": "8646f1bba33bb92d4725cdc5f93dbe529886247fc5fb531f2eb55b36dab34422",
+  "saidas_sha256": {
+    "atributos_por_consenso.csv": "f730d050427723bbd1004420dafa10221500dc594f3fee7720031c8022d29911",
+    "casos_divergentes.csv": "e695254d1713e4dd9ab54a9c60daff45c8bc7f710c94270d9ff1e2f6934d108c",
+    "coortes.csv": "2c7e7d912889178751715414a1048ebaaae6b2c7b63562901329250eeda2a024",
+    "cruzamento_escore_corte.csv": "a6bdab220c6eae963f24f8508d39597f2f9219411577ff9b3f44823991443429",
+    "dia_tres_sementes.csv": "09941e5accab7d645effc27d1cef2fb6c838e9a079054337098c4c5efadf4288",
+    "estabilidade_26_regioes.png": "eb1a8f27d79910bf32bf9783d2b4d3c2cd69afa830708e99de7e7b9f9e91cf0b",
+    "margens_regioes_prioritarias.png": "78af480ccc2c4410a423ae85ab0d7b88edd88b83e63bd7f64a4153f5621ba12b",
+    "pares.csv": "e5e2053fadaae78e3b38a0eb7b8fda0809f68d77c59eb468c8b3aee80cecf090",
+    "pares_por_bloco.csv": "400f42fd537e0b21127a02bd2d7cbf3d42568ec290484d0229b0d0196ee0132e",
+    "resumo_regional.csv": "6f97bc04c443e9902d4023e3f97614f76eb36738e94f9421652eda882d5fdc3c"
+  }
+}

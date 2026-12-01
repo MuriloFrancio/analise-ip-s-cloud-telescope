@@ -1,0 +1,78 @@
+{
+  "alternativa_comparativa": {
+    "floresta_historica": {
+      "calibracao_dias": 14,
+      "estrategia": "compartilhado",
+      "gap_dias": 0,
+      "grupo": "AB",
+      "historico_dias": null,
+      "id": "intensidade_dinamica",
+      "max_features": 1.0,
+      "max_samples": "auto",
+      "min_datas_calibracao": 10,
+      "min_datas_treino": 14,
+      "n_estimators": 100,
+      "semente": 42
+    },
+    "id": "AB_compartilhado",
+    "papel": "referência de intensidade e dinâmica"
+  },
+  "atributos": [
+    "log_taxa",
+    "delta_log_dia",
+    "dispersao_log_7",
+    "desvio_log15",
+    "prop_udp",
+    "prop_icmp",
+    "hhi_tcp",
+    "hhi_udp"
+  ],
+  "avaliacao_retrospectiva_fev_utc": [
+    "2024-02-01",
+    "2024-02-29"
+  ],
+  "bloco_avaliacao_max_dias": 14,
+  "contraponto_mesma_floresta": "Cauda conjunta de 28 dias com a mesma regra. Mantida como contexto entre regiões.",
+  "desenvolvimento_utc": [
+    "2023-12-01",
+    "2024-01-31"
+  ],
+  "escopo": "TOTAL",
+  "estatuto": "referencia_experimental_retrospectiva_da_entrega",
+  "fallback_reserva_regional": false,
+  "fontes_sha256": {
+    "experiments/investigacao_if_v03/casos.py": "2cdf4df5d4c027a953766a71f145ad347966cce6512b15c0f83571436a70db6a",
+    "outputs/investigacao_if_v02/decisao_configuracao.json": "8be9324a52cb29ca56bdd2e615b08248978c4fc0468aae6216c964e379f35036",
+    "outputs/investigacao_if_v03/manifesto.json": "414f1d08487bce4b5970273c1e24b21f4ad079a35627cf67893cd77bd4b70998"
+  },
+  "fuso": "UTC",
+  "principal": {
+    "estatistica": "(1 + numero de escores da reserva >= escore observado)/(n + 1)",
+    "falta_suporte": "escore preservado, decisão ausente",
+    "floresta_historica": {
+      "calibracao_dias": 28,
+      "estrategia": "compartilhado",
+      "gap_dias": 0,
+      "grupo": "ABC",
+      "historico_dias": null,
+      "id": "calibracao_28d",
+      "max_features": 1.0,
+      "max_samples": "auto",
+      "min_datas_calibracao": 10,
+      "min_datas_treino": 14,
+      "n_estimators": 100,
+      "semente": 42
+    },
+    "id": "abc28_regional_mais_um",
+    "limiar": 0.05,
+    "minimo_para_decisao": 19,
+    "reserva": "apenas região, nos 28 dias civis anteriores ao bloco"
+  },
+  "unidade": [
+    "regiao",
+    "escopo",
+    "data_utc"
+  ],
+  "validacao_temporal_independente": false,
+  "versao": "investigacao_if.v03.1"
+}
