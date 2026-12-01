@@ -1,4 +1,4 @@
-name: Publicar Cloud Telescope
+﻿name: Publicar Cloud Telescope
 
 on:
   push:
@@ -24,7 +24,8 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: outputs
+          path: site
 
       - id: deployment
         uses: actions/deploy-pages@v4
+

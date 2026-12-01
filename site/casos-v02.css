@@ -1,0 +1,81 @@
+.case-graphs { display: grid; gap: .9rem; min-width: 0; }
+.case-focus {
+  min-width: 0;
+  padding: clamp(.85rem, 2vw, 1.3rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.case-focus h4 {
+  margin: 0 0 .7rem;
+  color: var(--navy);
+  font-size: clamp(1.075rem, 2.3vw, 1.3rem);
+  line-height: 1.3;
+}
+.case-focus-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.case-focus-controls button {
+  padding: .36rem .6rem;
+  min-height: 2.55rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #fff;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.case-focus-controls button:hover { background: var(--wash); }
+.case-focus-controls button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.case-focus-unit {
+  margin-top: .72rem;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.case-focus canvas { display: block; width: 100%; height: 11rem; }
+.case-focus-legend {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .85rem;
+  row-gap: .22rem;
+  list-style: none;
+  margin: .4rem 0 .85rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.case-focus-legend li { display: inline-flex; align-items: center; gap: .25rem; }
+.case-focus-legend li::before {
+  content: "";
+  width: .85rem;
+  border-top: 3px solid var(--cor-serie);
+}
+.case-focus-legend li.dashed::before { border-top-style: dashed; }
+.case-focus-table {
+  table-layout: auto;
+  width: 100%;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.case-focus-table thead th:not(:first-child),
+.case-focus-table td { text-align: right; }
+.case-focus-table tbody th { font-weight: 670; }
+.case-focus-table caption { padding-bottom: .2rem; }
+.case-focus-sensitivity {
+  color: var(--muted);
+  margin-top: .65rem;
+  font-size: .9rem;
+}
+.case-limite {
+  color: var(--muted);
+  border-left: 3px solid #7ea79d;
+  padding-left: .65rem;
+  margin-top: .65rem;
+  font-size: .95rem;
+}
+@media (max-width: 425px) {
+  .case-focus-controls button { flex: 1 1 42%; }
+  .case-focus-table th, .case-focus-table td { padding-inline: .25rem; }
+}

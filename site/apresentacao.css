@@ -1,0 +1,127 @@
+.header-actions { display: flex; align-items: center; gap: .65rem; }
+.header-actions .pitch-open { min-height: 2.35rem; padding: .34rem .75rem; }
+
+.pitch {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #f1faf6;
+  background: radial-gradient(ellipse at 85% 15%, #1a4852 0, transparent 64%), var(--navy-deep);
+}
+.pitch-shell { height: 100%; display: grid; grid-template-rows: auto 1fr auto; max-width: 100rem; margin: auto; }
+.pitch-header, .pitch-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(.65rem, 1.8vw, 1.45rem) clamp(1rem, 4vw, 3.75rem);
+}
+.pitch-header { border-bottom: 1px solid #426169; }
+.pitch-header h2 { display: flex; align-items: center; gap: .65rem; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: -.025em; }
+.pitch-footer { border-top: 1px solid #426169; }
+.pitch .secondary { background: transparent; }
+.pitch .secondary:hover { background: #234651; }
+.pitch button:disabled { opacity: .45; }
+.pitch .button { font-size: clamp(.875rem, 1.4vw, 1.12rem); }
+.pitch-viewport { overflow: auto; min-height: 0; display: grid; align-items: safe center; }
+.pitch-scene {
+  width: min(calc(100% - clamp(2rem, 9vw, 8rem)), 86rem);
+  margin-inline: auto;
+  padding-block: clamp(1.1rem, 3.5vh, 2.5rem);
+  animation: apresentar .22s ease-out both;
+}
+.pitch-copy .eyebrow { color: var(--mint); font-size: clamp(.875rem, 1.45vw, 1.15rem); }
+.pitch-copy h3 {
+  font-size: clamp(2.1rem, 5vw, 4.9rem);
+  line-height: 1.04;
+  font-weight: 770;
+  margin-block: .35em;
+  letter-spacing: -.064em;
+}
+.pitch-copy h3:focus { outline: none; }
+.pitch-lead { font-size: clamp(1.05rem, 2.18vw, 1.82rem); color: #deeeeb; max-width: 62ch; }
+.pitch-split { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.pitch-visual, .pitch-method li, .pitch-compare div, .pitch-case-kpis div {
+  border: 1px solid #496b71;
+  border-radius: var(--radius);
+  background: #153540;
+}
+.pitch-visual { padding: clamp(1.15rem, 3vw, 2.4rem); }
+.pitch-kpis { display: grid; gap: 1rem; }
+.pitch-dado { display: flex; flex-direction: column; }
+.pitch-dado dt { color: #c8e6e0; font-weight: 645; font-size: clamp(.9rem, 1.5vw, 1.22rem); }
+.pitch-dado dd { order: -1; color: var(--mint); font-weight: 780; font-size: clamp(1.54rem, 3.8vw, 3.55rem); line-height: 1.13; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.pitch-kpis dd { font-size: clamp(2.45rem, 5.8vw, 5.4rem); }
+.pitch-note, .pitch p.pitch-note { color: #d1e9e3; font-size: clamp(.9rem, 1.44vw, 1.22rem); margin-top: .9em; }
+.pitch-method, .pitch-compare {
+  display: grid;
+  gap: .85rem;
+  padding: 0;
+  margin: clamp(1rem, 3vh, 2.5rem) 0 0;
+}
+.pitch-method { list-style: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pitch-method li, .pitch-compare div { padding: clamp(.8rem, 1.9vw, 1.45rem); }
+.pitch-method strong { color: var(--mint); font-size: clamp(1.1rem, 2.1vw, 1.75rem); }
+.pitch-method p { margin-top: .35em; font-size: clamp(.98rem, 1.75vw, 1.45rem); }
+.pitch-formula { margin-top: .9em; font-size: clamp(.9rem, 1.5vw, 1.25rem); color: #d2eae4; }
+.pitch-formula strong { color: var(--mint); }
+.pitch-compare { grid-template-columns: 1fr 1fr; }
+.pitch-case-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .72rem 1.3rem; align-items: center; }
+.pitch-scene select {
+  padding: .5rem .8rem;
+  border: 1px solid #84b1a8;
+  border-radius: .5rem;
+  background: #173e48;
+  color: #f1faf6;
+  font-weight: 680;
+  margin-block: .7rem .35rem;
+}
+.pitch-case-date, .pitch-case-panel .pitch-note { grid-column: 1 / -1; }
+.pitch-case-date { color: #c3e1db; font-size: clamp(.92rem, 1.6vw, 1.25rem); }
+.pitch-case-bars { display: grid; gap: 1em; }
+.pitch-rate { display: grid; grid-template-columns: 1fr auto; gap: .2rem .5rem; align-items: end; }
+.pitch-rate span { font-size: clamp(.9rem, 1.3vw, 1.12rem); color: #e2f0ed; }
+.pitch-rate strong { color: var(--mint); font-size: clamp(.93rem, 1.46vw, 1.23rem); font-variant-numeric: tabular-nums; }
+.pitch-rate-track { grid-column: 1/-1; height: .6rem; border-radius: 1rem; background: #345862; overflow: hidden; }
+.pitch-rate-track span { display: block; border-radius: inherit; height: 100%; background: var(--mint); }
+.pitch-rate:first-child .pitch-rate-track span { background: #9bbdca; }
+.pitch-case-kpis { display: grid; grid-template-columns: 1fr 1.2fr .85fr; gap: .45rem; }
+.pitch-case-kpis div { padding: .65rem .6rem; }
+.pitch-case-kpis dt, .pitch-case-kpis dd { overflow-wrap: anywhere; font-size: clamp(.82rem, 1.3vw, 1.18rem); }
+.pitch-case-kpis dd { font-size: clamp(1rem, 1.7vw, 1.6rem); margin-bottom: .15rem; }
+.pitch-passos { display: flex; justify-content: center; gap: .35rem; flex-wrap: wrap; }
+.pitch-passos button {
+  background: transparent;
+  color: #e1efed;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  padding: .33rem .62rem;
+  font-weight: 650;
+  font-size: clamp(.82rem, 1.32vw, 1.05rem);
+}
+.pitch-passos button:hover, .pitch-passos button[aria-current="step"] { background: #1b4650; border-color: #6c9697; color: var(--mint); }
+@keyframes apresentar { from { opacity: .25; transform: translateY(.3rem); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .pitch-scene { animation: none; } }
+@media (max-height: 800px) and (min-width: 850px) {
+  .pitch-header, .pitch-footer { padding-block: .65rem; }
+  .pitch-scene { padding-block: .9rem; }
+}
+@media (max-width: 850px) {
+  .header-actions .archive { display: none; }
+  .pitch-split { gap: 1rem; }
+  .pitch-case-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .pitch-viewport { align-items: start; }
+  .pitch-split, .pitch-method { grid-template-columns: 1fr; }
+  .pitch-footer { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; }
+  .pitch-passos { grid-row: 1; grid-column: 1/-1; }
+  .pitch-header, .pitch-footer { padding-block: .55rem; }
+  .pitch-copy h3 { font-size: clamp(2rem, 9.6vw, 3.2rem); }
+}

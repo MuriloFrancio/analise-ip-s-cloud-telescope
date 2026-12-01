@@ -1,0 +1,141 @@
+.v02-calibracao {
+  margin-block: .95rem .8rem;
+  padding: .72rem .9rem .85rem;
+  border-radius: .7rem;
+  background: var(--wash);
+}
+
+.v02-calibracao figcaption,
+.v02-leitura,
+.v02-composicao-barras,
+.v02-composicao-tabela {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.v02-calibracao h4,
+.v02-perfil-regiao h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.v02-calibracao-grupo {
+  margin-top: .72rem;
+}
+
+.v02-calibracao-linha {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) auto;
+  grid-template-areas: "politica faixa valor";
+  gap: .48rem;
+  align-items: center;
+  margin-top: .35rem;
+  font-size: .92rem;
+}
+
+.v02-calibracao-linha dt {
+  grid-area: politica;
+}
+
+.v02-calibracao-quantidade {
+  grid-area: valor;
+  min-width: 6.75rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.v02-faixa {
+  grid-area: faixa;
+  height: .68rem;
+  overflow: hidden;
+  background: #dce8e5;
+  border-radius: 1rem;
+}
+
+.v02-faixa span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.v02-conjunta {
+  background: #476d7c;
+}
+
+.v02-regional {
+  background: #1b816f;
+}
+
+.v02-leitura {
+  margin-block: .3rem .48rem;
+}
+
+.v02-perfil-regiao {
+  margin-block: .9rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+}
+
+.v02-composicao-barras {
+  margin-top: .6rem;
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: .25rem .45rem;
+}
+
+.v02-composicao-faixa {
+  display: flex;
+  height: .74rem;
+  border-radius: .3rem;
+  overflow: hidden;
+  background: #e4eeec;
+}
+
+.v02-composicao-faixa span {
+  flex-shrink: 0;
+}
+
+.v02-tcp { background: #326a8a; }
+.v02-udp { background: #318e78; }
+.v02-icmp { background: #8c6b9c; }
+.v02-outros { background: #8a7a61; }
+
+.v02-composicao-tabela {
+  margin-top: .35rem;
+}
+
+.v02-composicao-tabela th,
+.v02-composicao-tabela td {
+  padding: .28rem .4rem;
+}
+
+.v02-composicao-tabela th:last-child,
+.v02-composicao-tabela th:nth-child(2),
+.v02-composicao-tabela td {
+  text-align: right;
+}
+
+.v02-protocolo-ponto {
+  display: inline-block;
+  width: .65rem;
+  height: .65rem;
+  margin-right: .36rem;
+  border-radius: .16rem;
+}
+
+@media (max-width: 420px) {
+  .v02-calibracao {
+    padding-inline: .65rem;
+  }
+
+  .v02-calibracao-linha {
+    grid-template-columns: 4.2rem minmax(0, 1fr) auto;
+    gap: .3rem;
+  }
+
+  .v02-calibracao-quantidade {
+    min-width: 5.65rem;
+  }
+}

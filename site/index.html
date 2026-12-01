@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cloud Telescope Dataset 3. Um estudo de detecção e caracterização de tráfego incomum em 26 regiões AWS com Isolation Forest.">
+  <meta name="theme-color" content="#102b38">
+  <title>Cloud Telescope · Tráfego fora do padrão</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="metodo-v02.css">
+  <link rel="stylesheet" href="resultados-v02.css">
+  <link rel="stylesheet" href="casos-v02.css">
+  <link rel="stylesheet" href="apresentacao.css">
+  <script src="dados.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="metodo-v02.js" defer></script>
+  <script src="resultados-v02.js" defer></script>
+  <script src="casos-v02.js" defer></script>
+  <script src="apresentacao.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inicio">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Cloud Telescope</a>
+      <nav aria-label="Seções principais">
+        <a href="#dados">Dados</a><a href="#metodo">Método</a><a href="#resultados">Resultados</a><a href="#casos">Casos</a>
+      </nav>
+      <div class="header-actions">
+        <a class="archive" href="../investigacao_if_v03/dashboard/index.html" target="_blank" rel="noopener">Painel v03</a>
+        <button class="button primary pitch-open" id="abrir-apresentacao" aria-haspopup="dialog" type="button" hidden>Apresentar</button>
+      </div>
+    </div>
+  </header>
+  <main id="inicio" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">Inteligência Artificial I · Cloud Telescope Dataset 3</p>
+            <h1 id="titulo">Tráfego fora<br class="hero-break"> do padrão<span>.</span></h1>
+            <p class="hero-lead">Um Isolation Forest aprende a reconhecer dias incomuns no tráfego de fundo da Internet. O histórico de cada região dá contexto ao alerta.</p>
+            <div class="hero-actions"><a class="button primary" href="#resultados">Ver resultados</a><a class="button secondary" href="#metodo">Entender o método</a></div>
+          </div>
+          <figure class="hero-chart" aria-labelledby="hero-chart-title">
+            <figcaption>
+              <div><p class="chart-overline">OSAKA · AP-NORTHEAST-3</p><h2 id="hero-chart-title">Pacotes por sensor</h2></div>
+              <span class="chart-state"><i></i> Dia sinalizado</span>
+            </figcaption>
+            <canvas id="serie-osaka" role="img" aria-label="Série real de pacotes por sensor em Osaka no entorno de 5 de fevereiro de 2024"></canvas>
+            <p class="chart-context" id="hero-contexto">Contexto do caso V01 · Dias UTC</p>
+          </figure>
+        </div>
+        <dl class="hero-stats" aria-label="Resultados principais de fevereiro de 2024">
+          <div><dt>Regiões AWS analisadas</dt><dd id="kpi-regioes">—</dd></div>
+          <div><dt>Decisões em fevereiro</dt><dd id="kpi-decisoes">—</dd></div>
+          <div><dt>Alertas em fevereiro</dt><dd id="kpi-alertas">—</dd></div>
+          <div><dt>Regiões com alertas</dt><dd id="kpi-regioes-alertas">—</dd></div>
+        </dl>
+        <p class="hero-model" id="hero-modelo"></p>
+      </div>
+    </section>
+    <noscript><p class="wrap notice">Ative o JavaScript para carregar os resultados e interagir com os gráficos.</p></noscript>
+    <p id="erro-dados" class="wrap notice" role="status" hidden>Os dados do site não carregaram. Confira se dados.js está ao lado de index.html.</p>
+
+    <section class="wrap section story" id="problema" aria-labelledby="titulo-problema">
+      <div class="story-intro">
+        <p class="eyebrow">O problema</p>
+        <h2 id="titulo-problema">O que torna um dia incomum?</h2>
+      </div>
+      <div class="story-body">
+        <p>Os sensores do telescópio observam passivamente o tráfego de fundo da Internet (IBR) que chega a seus endereços. O volume, a exposição dos sensores e a composição do tráfego variam entre regiões e entre dias.</p>
+        <p>O acervo carece de rótulos independentes de incidentes. O aprendizado não supervisionado permite priorizar observações incomuns usando o próprio histórico como referência.</p>
+      </div>
+    </section>
+
+    <section class="data-band" id="dados" aria-labelledby="titulo-dados">
+      <div class="wrap section">
+        <div class="section-head">
+          <div><p class="eyebrow">Os dados</p><h2 id="titulo-dados">Um dia por região</h2></div>
+          <p>Uma observação é a combinação de região AWS e dia civil UTC, no escopo TOTAL IPv4.</p>
+        </div>
+        <div class="data-grid">
+          <div class="data-main">
+            <dl class="data-metrics" aria-label="Cobertura do conjunto">
+              <div><dt>Pacotes IPv4 na série TOTAL</dt><dd id="dados-pacotes">—</dd></div>
+              <div><dt>Dias–região com captura</dt><dd id="dados-captura">—</dd></div>
+              <div><dt>Sensor-dias identificados</dt><dd id="dados-sensores">—</dd></div>
+            </dl>
+            <p id="dados-periodo"></p>
+            <p>O painel separa lacunas de captura da contagem de pacotes. A exposição observada é o número de sensores identificados no dia.</p>
+            <ul class="protocols" aria-label="Protocolos no agregado"><li>TCP</li><li>UDP</li><li>ICMP</li><li>Outros</li></ul>
+          </div>
+          <figure class="figure-card">
+            <button type="button" class="figure-open" data-figure="cobertura" aria-label="Ampliar gráfico da cobertura">
+              <img src="../investigacao_if_v03/regional/cobertura_integral.png" alt="Cobertura histórica diária das 26 regiões AWS" loading="lazy">
+            </button>
+            <figcaption><span>Cobertura histórica da coleta</span><button type="button" class="text-button" data-figure="cobertura">Ampliar</button></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="metodo" aria-labelledby="titulo-metodo">
+      <div class="section-head">
+        <div><p class="eyebrow">O método</p><h2 id="titulo-metodo">Do pacote ao alerta</h2></div>
+        <p>Uma floresta compartilhada atribui o escore. A reserva histórica de cada região determina a raridade local.</p>
+      </div>
+      <ol class="pipeline" aria-label="Etapas do pipeline">
+        <li><strong>Preparar séries</strong><span>Região, dia e exposição</span></li>
+        <li><strong>Extrair atributos</strong><span>Oito medidas em A, B e C</span></li>
+        <li><strong>Pontuar</strong><span>Isolation Forest ABC</span></li>
+        <li><strong>Calibrar</strong><span>Histórico local e regra P5</span></li>
+        <li><strong>Investigar</strong><span>Alertas e contexto</span></li>
+      </ol>
+      <div id="metodo-demonstra"></div>
+      <div class="feature-grid">
+        <article><span class="feature-letter">A</span><h3>Intensidade</h3><p>Logaritmo da taxa de pacotes por sensor. A exposição entra na comparação entre dias.</p></article>
+        <article><span class="feature-letter">B</span><h3>Dinâmica</h3><p>Diferença diária, dispersão em sete dias e desvio em relação à mediana anterior de 15 dias.</p></article>
+        <article><span class="feature-letter">C</span><h3>Composição</h3><p>Frações de UDP e ICMP e concentração por porta em TCP e UDP, medida pelo HHI.</p></article>
+      </div>
+      <div class="method-notes">
+        <article><h3>Como a floresta pontua</h3><p>As árvores separam observações com cortes aleatórios nos atributos. Perfis isolados com menos cortes tendem a receber escore de anomalia maior.</p></article>
+        <article><h3>Como o escore vira alerta</h3><p>A calibração compara o escore do dia com escores da própria região nos 28 dias anteriores ao bloco avaliado. A regra +1 inclui empates na cauda. A decisão exige cauda de até 5% e ao menos 19 escores na reserva.</p></article>
+      </div>
+      <details class="technical">
+        <summary>Configuração experimental congelada · v03.1</summary>
+        <dl id="configuracao" class="technical-list"></dl>
+        <p>Cauda corrigida = (1 + número de escores da reserva maiores ou iguais ao observado) ÷ (n + 1).</p>
+        <p>Treinamento, reserva e avaliação seguem a ordem temporal. Em fevereiro, os blocos de avaliação foram 1–14, 15–28 e 29.</p>
+        <a href="../fechamento_ia_2026_2/configuracao_congelada.json">Configuração assinada</a>
+      </details>
+    </section>
+
+    <section class="results-band" id="resultados" aria-labelledby="titulo-resultados">
+      <div class="wrap section">
+        <div class="section-head">
+          <div><p class="eyebrow">Resultados · Fevereiro de 2024</p><h2 id="titulo-resultados">Onde o modelo sinalizou</h2></div>
+          <p>Escopo TOTAL, semente 42. As 26 regiões tiveram 29 decisões cada. Fevereiro é um recorte retrospectivo.</p>
+        </div>
+        <div class="results-layout">
+          <article class="panel ranking">
+            <div class="panel-head"><h3>Alertas por região</h3><span>Regiões com alertas</span></div>
+            <ul id="ranking-regioes" class="bar-list" aria-label="Contagens de alertas por região"></ul>
+          </article>
+          <article class="panel region">
+            <h3>Explore as 26 regiões</h3>
+            <label for="regiao">Região AWS</label>
+            <select id="regiao"></select>
+            <div id="resumo-regiao" aria-live="polite"></div>
+            <a href="../investigacao_if_v03/dashboard/index.html" target="_blank" rel="noopener">Explorar séries no painel original</a>
+          </article>
+        </div>
+        <div class="evidence-grid">
+          <article class="panel evidence">
+            <p class="eyebrow">Calibração regional</p>
+            <h3 class="evidence-value" id="ganho-calibracao">—</h3>
+            <p id="calibracao-ic" class="evidence-note"></p>
+            <p id="calibracao-resumo"></p>
+            <div id="comparacao-calibracao"></div>
+            <details><summary>Comparar abordagens</summary>
+              <div class="table-wrap">
+                <table>
+                  <caption>Intervenções sintéticas de fevereiro · coorte comum</caption>
+                  <thead><tr><th scope="col">Floresta e reserva</th><th scope="col">Recuperadas</th><th scope="col">Originais alertadas</th></tr></thead>
+                  <tbody id="tabela-modelos"></tbody>
+                </table>
+              </div>
+              <p id="contraste-nb2"></p>
+            </details>
+          </article>
+          <article class="panel evidence">
+            <p class="eyebrow">Estabilidade entre sementes</p>
+            <h3 class="stability-title">Concordância parcial</h3>
+            <dl id="sementes" class="seed-counts"></dl>
+            <p id="estabilidade-resumo"></p>
+            <button type="button" class="text-button" data-figure="estabilidade">Ver gráfico de estabilidade</button>
+          </article>
+        </div>
+        <p class="result-foot"><span id="extremos"></span> <button class="text-button" type="button" data-figure="comparativo">Ver comparação regional de origem</button></p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="casos" aria-labelledby="titulo-casos">
+      <div class="section-head">
+        <div><p class="eyebrow">Casos reais</p><h2 id="titulo-casos">O que mudou no tráfego</h2></div>
+        <p>Dois alertas e um controle mostram como intensidade, dinâmica e composição aparecem nas decisões.</p>
+      </div>
+      <div id="seletor-casos" class="case-tabs" role="tablist" aria-label="Fichas dos casos"></div>
+      <div id="ficha-caso" class="case-panel" role="tabpanel" tabindex="0"></div>
+    </section>
+
+    <section class="takeaway-band" id="conclusoes" aria-labelledby="titulo-conclusoes">
+      <div class="wrap section conclusion-grid">
+        <div><p class="eyebrow">Conclusão</p><h2 id="titulo-conclusoes">Alertas para orientar a investigação</h2></div>
+        <div><h3>O que foi demonstrado</h3>
+          <ul>
+            <li>O modelo sinalizou comportamentos incomuns em várias regiões e os casos foram caracterizados com dados observados.</li>
+            <li>Um dia pode ser sinalizado mesmo com queda na taxa, como em Osaka. A decisão combina atributos.</li>
+            <li>A reserva regional aumentou o ganho líquido na recuperação das intervenções sintéticas pareadas de fevereiro.</li>
+          </ul>
+        </div>
+        <div><h3>Limites da evidência</h3>
+          <ul>
+            <li>Precisão em ataques reais segue indeterminada por falta de rótulos independentes.</li>
+            <li>Fevereiro integrou o refinamento da configuração e as três sementes tiveram concordância parcial.</li>
+            <li>O alerta permite triagem. Confirmar um ataque ou estabelecer sua causa exige evidência independente. Em Osaka, as coincidências com eventos permaneceram exploratórias.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap section footer" id="reproducao">
+      <div><p class="eyebrow">Reprodução</p><h2>Cloud Telescope Dataset 3</h2><p>Site local de Inteligência Artificial I. Resultados do fechamento v03.1 e gráficos do painel v03.</p></div>
+      <div class="source-links">
+        <a href="INSTRUCOES.md">Instruções do site</a>
+        <a href="../fechamento_ia_2026_2/RESUMO_TECNICO_ENTREGA.md">Resumo técnico</a>
+        <a href="../fechamento_ia_2026_2/manifesto.json">Manifesto da entrega</a>
+        <a href="../investigacao_if_v03/dashboard/index.html" target="_blank" rel="noopener">Painel regional original</a>
+      </div>
+      <p class="path-note"><code>cloud_telescope_dataset3_revisado_github/outputs/site_apresentacao_ia_2026_2/index.html</code></p>
+    </footer>
+  </main>
+
+  <dialog id="grafico-modal" aria-labelledby="grafico-titulo">
+    <div class="modal-head"><h2 id="grafico-titulo">Gráfico</h2><button id="grafico-fechar" type="button" class="button close">Fechar</button></div>
+    <img id="grafico-ampliado" alt="">
+    <p><a id="grafico-arquivo" target="_blank" rel="noopener">Abrir imagem original</a></p>
+  </dialog>
+  <dialog id="apresentacao" class="pitch" aria-labelledby="pitch-titulo">
+    <div class="pitch-shell">
+      <header class="pitch-header">
+        <h2 id="pitch-titulo"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Cloud Telescope</h2>
+        <button id="sair-apresentacao" type="button" class="button secondary">Sair da apresentação</button>
+      </header>
+      <div id="pitch-cena" class="pitch-viewport"></div>
+      <footer class="pitch-footer">
+        <button id="pitch-anterior" type="button" class="button secondary">Anterior</button>
+        <nav class="pitch-passos" id="pitch-passos" aria-label="Etapas da apresentação"></nav>
+        <button id="pitch-proximo" type="button" class="button primary">Próximo</button>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>
