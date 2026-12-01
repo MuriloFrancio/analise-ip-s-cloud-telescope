@@ -1,0 +1,35 @@
+{
+  "tipo": "dashboard local, sem servidor obrigatório",
+  "entrada": "index.html",
+  "regioes": 26,
+  "n_linhas_trafego": 16224,
+  "n_linhas_decisoes": 33124,
+  "caracterizacao_regional": true,
+  "fontes_sha256": {
+    "outputs/investigacao_if_v02/decisao_configuracao.json": "8be9324a52cb29ca56bdd2e615b08248978c4fc0468aae6216c964e379f35036",
+    "outputs/marco_02/fase_21/escopos_selecionados.csv": "569748190c6e0b7282e6e96bb910e0a7d5ba414c8dc06a4d5fc4d1e1268ddfc7",
+    "outputs/marco_02/fase_21/metricas_portas_diarias.csv": "535f53191819094e374c0c62fe9946ad4bc01014f9c79d965a272cbe247a8027",
+    "outputs/marco_02/fase_21/painel_atributos_diarios.csv": "662968bc913afba19ac80ae9878aef23e60744c9a7efbb36138cf25f1490b261",
+    "outputs/marco_02/fase_21/series_contrato.csv": "69c24d6930de61b63d040875ec2caee6f275cdcb8fb8021cf06db8258e581e78",
+    "outputs/marco_02/fase_21/series_servicos_contrato.csv": "e08eef484609302f733d7e72401a26cdac0efda30ebb065db32729c22aa72569",
+    "outputs/marco_02/fase_21/resumo_caracterizacao.json": "5c23a4c8ae3b5c9a471fee7ecec909f2014e576fb66c9527c5074990a8b66290",
+    "outputs/marco_02/fase_21/gate_verificacao_fase21.json": "16bee1aa7b1e96c32a77afc6eba935179adb2ffc4744218f6da1d0deaeba3301",
+    "outputs/investigacao_if_v02/candidato/pontuacoes_testes_sementes.csv": "c7ea5d99682a9f7e325390dfba53d46602dddacf89dbaffb927165ad7f1d1680",
+    "outputs/investigacao_if_v02/calibracao/janelas.csv": "2ad55e6992d3244faff9ae3777b1bac169037168cea1895eb4c35d20046b75b4",
+    "outputs/investigacao_if_v02/calibracao/escores_naturais.csv": "3de6e1844fecd594f8c71f0059c994da028abd023da76899526c3c2313449b04",
+    "outputs/validacao_if/v01/piloto/pontuacoes.csv": "527ca39aa39f6bdc04a483822a5d5e4c62ec9a0feee27403eb5a0460ef436a6e",
+    "outputs/validacao_if/v01/sentinelas/pontuacoes.csv": "03a1c20366c8337c976263c1426e2428d9f100fd5b78818c0cd810301e242d89",
+    "outputs/validacao_if/v01/replicacao/pontuacoes.csv": "eb442fd48758d8bc5c2321412da28529847bfa042d8168c80c09c926dc61f08d",
+    "outputs/validacao_if/v01/piloto/cortes_temporais.csv": "3626d6527a203bb0ce2c81895203e2fac7df77852ab82c3a7721ae393a0ad11b",
+    "outputs/validacao_if/v01/sentinelas/cortes_temporais.csv": "6c075ae6ccbd8d6828d10fd12624a5b4d3f4bedcb8aab3336f63f5a172b348ab",
+    "outputs/validacao_if/v01/replicacao/cortes_temporais.csv": "a1f05e18a1c65973917f43ccef1623f4c473ca136f796577a33624508e6505cf",
+    "outputs/investigacao_if_v02/candidato/estabilidade_sementes.csv": "fac078609db042e9813de84dffca8000eebecd0806ec30e8fab62cd2de7b0bdc",
+    "outputs/investigacao_if_v03/regional/alertas_caracterizados.csv": "e0ea2492606cb4e736a8d5b1abc607e315587ef5054fcf64cc9272fc388b7965"
+  },
+  "saidas_sha256": {
+    "app.js": "670e601379818aaadde1b743a18dcef58c831152003fce89ca67cbb5ad118822",
+    "dados.js": "c482723a83428a7b856ca8b7a2822035bbf6eb5e67fc220446c07a4f9c1cdbf9",
+    "index.html": "1d7124cb63f06a031062862abd6195fcbb0c047bb4447f2ab683458af41473f3",
+    "plotly.min.js": "bfef1b19595437cdf80e197725d801157a9e75e84a6b0f6cb1bad8576ad47103"
+  }
+}
