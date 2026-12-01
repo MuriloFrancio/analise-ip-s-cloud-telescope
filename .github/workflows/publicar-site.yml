@@ -1,4 +1,5 @@
-﻿name: Publicar Cloud Telescope
+
+name: Publicar Cloud Telescope
 
 on:
   push:
@@ -13,19 +14,77 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Baixar repositório
+        uses: actions/checkout@v4
 
-      - uses: actions/configure-pages@v5
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Montar site completo
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          destino = Path("_site_publicado")
+
+          # Copia HTML, CSS, JavaScript e dados.
+          shutil.copytree("site", destino)
+
+          # Copia somente as evidências necessárias.
+          for pasta in (
+              "fechamento_ia_2026_2",
+              "investigacao_if_v03",
+          ):
+              shutil.copytree(pasta, destino / pasta)
+
+          # Corrige os caminhos para a raiz do site.
+          for arquivo in destino.rglob("*"):
+              if arquivo.suffix not in (".html", ".js", ".css"):
+                  continue
+
+              texto = arquivo.read_text(encoding="utf-8")
+              texto = texto.replace(
+                  "../fechamento_ia_2026_2/",
+                  "fechamento_ia_2026_2/"
+              )
+              texto = texto.replace(
+                  "../investigacao_if_v03/",
+                  "investigacao_if_v03/"
+              )
+              arquivo.write_text(texto, encoding="utf-8")
+
+          # Confirma que os arquivos essenciais existem.
+          obrigatorios = [
+              "index.html",
+              "dados.js",
+              "fechamento_ia_2026_2/casos/graficos/V01.png",
+              "fechamento_ia_2026_2/casos/graficos/V02.png",
+              "fechamento_ia_2026_2/casos/graficos/V09.png",
+              "investigacao_if_v03/regional/cobertura_integral.png",
+              "investigacao_if_v03/regional/comparativo_fevereiro.png",
+              "investigacao_if_v03/estabilidade/estabilidade_26_regioes.png",
+          ]
+
+          for nome in obrigatorios:
+              caminho = destino / nome
+              if not caminho.is_file():
+                  raise FileNotFoundError(nome)
+
+          print("Site e gráficos preparados com sucesso.")
+          PY
+
+      - name: Enviar site completo
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site_publicado
 
-      - id: deployment
+      - name: Publicar no GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
-
